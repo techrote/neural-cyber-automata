@@ -71,6 +71,18 @@ class ExistingIKContractBridgeTests(unittest.TestCase):
         self.assertGreater(result.residual_cells, 100)
         result.validate_against(self.profile, target, view, authority)
 
+    def test_legacy_tolerance_status_keeps_separate_roundoff_confidence(self):
+        view = issued(self.profile)
+        target, authority = request(self.profile, view, runner_endpoint((0., 0.)),
+                                    tolerance_cells=1e-14)
+        result, diagnostic = self.solver.solve_with_diagnostics(self.profile, target, view, authority)
+        self.assertEqual(result.status, "solved")
+        self.assertEqual(diagnostic.status, "projected")
+        self.assertEqual(diagnostic.reachability, "unknown")
+        self.assertIn("roundoff confidence not certified", result.reason)
+        self.assertIsNotNone(result.reference)
+        result.validate_against(self.profile, target, view, authority)
+
     def test_malformed_proposal_has_accounted_fallback(self):
         view = issued(self.profile)
         target, authority = request(self.profile, view, runner_endpoint((.2, .1)))

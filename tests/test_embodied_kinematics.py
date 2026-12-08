@@ -34,6 +34,18 @@ def witnessed(chain, q):
     return result.point
 
 
+def retained_tolerance_boundary_chain():
+    """Opened public case near-equal-fold/seed-91111/case-52, never final data."""
+    return PlanarChain(
+        "embodied-near-equal-fold", "root",
+        (PlanarJoint("q1", "root", "proximal", (0., 0.), (.13, -.07),
+                     0., -math.pi, math.pi),
+         PlanarJoint("q2", "proximal", "distal", (1.13, -.07),
+                     (-.11000011, .030000029999999997), 0., -math.pi, math.pi)),
+        (.8900008899999999, .030000029999999997),
+    )
+
+
 class EmbodiedKinematicsTests(unittest.TestCase):
     def assertWitness(self, chain, result, target, tolerance=1e-9):
         self.assertIn(result.status, ("solved", "projected"))
@@ -140,6 +152,42 @@ class EmbodiedKinematicsTests(unittest.TestCase):
             result = solver.solve(target, (.2, elbow))
             self.assertEqual(result.status, "solved")
             self.assertWitness(chain, result, target)
+
+    def test_retained_open_tolerance_boundary_is_not_claimed_solved(self):
+        chain = retained_tolerance_boundary_chain()
+        solver = GuardedTwoLink(chain)
+        current = (1.931682974690017, .8113578469906164)
+        result = solver.solve((0., 0.), current)
+        self.assertEqual(result.status, "projected")
+        self.assertEqual(result.reachability, "outside_annulus")
+        self.assertEqual(result.configuration, (current[0], math.pi))
+        self.assertAlmostEqual(result.residual_cells, 9.999999999604984e-7, delta=1e-15)
+        self.assertGreater(result.residual_cells + result.roundoff_allowance_cells, solver.tolerance)
+        self.assertTrue(result.actionable)
+        self.assertIn("uncertified", result.reason)
+        self.assertWitness(chain, result, (0., 0.))
+        # The original point/residual remain available; representation through
+        # a world frame cannot manufacture a solved claim at this boundary.
+        for position, angle in (((0., 0.), 0.), ((7., -11.), math.pi / 2),
+                                ((-13., 5.), -2.7), ((100., -80.), math.pi)):
+            target_world = root_to_world((0., 0.), position, angle)
+            converted = world_to_root(target_world, position, angle)
+            transformed = solver.solve(converted, current)
+            self.assertEqual(transformed.status, "projected")
+            self.assertEqual(transformed.configuration, result.configuration)
+            self.assertEqual(transformed.residual_cells, result.residual_cells)
+            independent_world = root_to_world(witnessed(chain, transformed.configuration), position, angle)
+            self.assertAlmostEqual(math.dist(independent_world, target_world), 1e-6, delta=1e-13)
+
+    def test_tolerance_boundary_proposal_cannot_bypass_arithmetic_guard(self):
+        chain = retained_tolerance_boundary_chain()
+        proposed = (1.931682974690017, math.pi)
+        result = GuardedTwoLink(chain).solve((0., 0.), proposed, proposal=proposed)
+        self.assertEqual(result.status, "projected")
+        self.assertEqual(result.proposal_status, "residual")
+        self.assertFalse(result.proposal_used)
+        self.assertTrue(result.fallback_used)
+        self.assertEqual(result.configuration, proposed)
 
     def test_mirrored_geometry_and_limits_retain_same_residual(self):
         original = fixture(2., .8, limits=((-1.2, .8), (-.7, 1.1)), center=(.4, -.2), zeros=(.3, -.2))

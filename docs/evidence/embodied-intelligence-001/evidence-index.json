@@ -1,0 +1,192 @@
+{
+  "schema": "embodied-evidence-index/v1",
+  "disposition": "Experimental / Draft / HOLD",
+  "official_final": false,
+  "measured_source": {
+    "commit": "8d957e265ed4d51816c6754d137e49e0a99ef342",
+    "tree": "b805db17bc6396f6337ff2247d9be96ce288270d",
+    "closure_sha256": "5cc8ef7f7667fc15a7042c0a69cc14d8d0e889f4abae12a58444bcc4efa7254b"
+  },
+  "workflow_run": {
+    "id": 48186569595,
+    "url": "https://github.com/techrote/neural-cyber-automata/actions/runs/48186569595"
+  },
+  "public_manifests": {
+    "geometry": {
+      "bytes_sha256": "9687548a4cfd9aaa15235036be9e3b5c652806e5db76650fd03f0dc436566c52",
+      "canonical_sha256": "72516104348cdda258d69847323d201a11e3efef319d6d6b571521ce60d032df",
+      "seeds": [
+        91111,
+        91123,
+        91139
+      ],
+      "cases": 1920,
+      "known_feasible": 1440,
+      "scored_rows": 7680,
+      "warmups": 16
+    },
+    "control": {
+      "bytes_sha256": "b196bbd2a8a483df9a7590465a4cf3926b7b3a7ed5a9b2e9b46ac804b9929b5e",
+      "canonical_sha256": "179875ab962f567958b7c331e415b0d3eb73cadc33ab72e80f10c17fc254d2a4",
+      "seeds": [
+        3907,
+        3911,
+        3917
+      ],
+      "paired_cases": 126,
+      "trials": 252
+    }
+  },
+  "invocations": [
+    {
+      "platform": "ubuntu-24.04",
+      "job": 147903060228,
+      "artifact": 16228623891,
+      "archive_bytes": 43141404,
+      "archive_sha256": "6bb48b217dccd6738c57fe9aebc1d2f08ed7e85ca92cf625e057766a96a4f11c",
+      "report_sha256": "13c0fb9a36d5e03337ae6c4797a2344b65cbf1884585df45e332614354e774a5",
+      "geometry_summary_sha256": "4e312725378a2d456545df334ac32072c429a0d7dd57f7a39a0bd4a683b5a1c3",
+      "control_summary_sha256": "223431c8d865ad0ae96cf8c1c1397b97ae62975f336fbd77d04dc16e1596a1cb",
+      "delivery_index_sha256": "5fa8fb43d6f11d7912b52b545becfc10c702aa10a1e5f9b5f8c9afa10e1cd915",
+      "geometry_seconds": 9.405088307999996,
+      "geometry_peak_sampled_rss": 48283648,
+      "control_seconds": 76.524383256,
+      "control_peak_sampled_rss": 100962304,
+      "geometry_calls": 7696,
+      "control_trial_reservations": 252,
+      "reserved_ticks": 226800,
+      "confirmed_fixture_ticks": 214858,
+      "policy_decisions": 35820
+    },
+    {
+      "platform": "windows-2022",
+      "job": 147903060521,
+      "artifact": 16229955934,
+      "archive_bytes": 42832205,
+      "archive_sha256": "345684367a2aef117f2b5420495bedc5b5aaee1fd03b0a4a8fc7c5f71edd5e33",
+      "report_sha256": "5a3187c8caef56ff4763e40e8c1bb45bf1bb90c46a9dba9f10557559302185fa",
+      "geometry_summary_sha256": "e7fe6f985ac75cfa9f13e3849f348a34c8d3907b8f823b074e28bf192a88f1ee",
+      "control_summary_sha256": "2309d488e14096a10a09326cfb28e15bfd5515627154d6364cc54d05b31bea39",
+      "delivery_index_sha256": "b8d0f0179d218ec805775357af7e62a7692d06ba3f45a547d6b976bf57eba879",
+      "geometry_seconds": 11.910901499999909,
+      "geometry_peak_sampled_rss": 178700288,
+      "control_seconds": 113.46377910000001,
+      "control_peak_sampled_rss": 220061696,
+      "geometry_calls": 7696,
+      "control_trial_reservations": 252,
+      "reserved_ticks": 226800,
+      "confirmed_fixture_ticks": 214858,
+      "policy_decisions": 35820
+    }
+  ],
+  "cumulative_first_source": {
+    "geometry_calls": 15392,
+    "control_trial_reservations": 504,
+    "reserved_ticks": 453600,
+    "confirmed_fixture_ticks": 429716,
+    "policy_decisions": 71640,
+    "distinct_geometry_cases": 1920,
+    "distinct_control_pairs": 126,
+    "optimizer_updates": 0,
+    "new_candidate_physical_host_calls": 0
+  },
+  "historical_correction": {
+    "case": "near-equal-fold/seed-91111/case-52",
+    "row_sha256": "c29df6beae834269cf404fe600c62d0905e0c4348435b012e6922e306dab07f5",
+    "candidate_residual_cells": 9.999999999604984e-7,
+    "independent_residual_cells": 0.0000010000000001682398,
+    "tolerance_cells": 0.000001,
+    "first_claim": "solved",
+    "corrected_claim": "projected",
+    "correction_scope": "64-ulp engineering allowance on solved assertion/proposal guard only; same pose, residual, manifest and independent thresholds",
+    "corrected_source_blob": "b424c7a153692f5d2a9c4832c3fa0b9501642e31",
+    "corrected_test_blob": "f7b0518400fbbdde2458aa218a9f99372e6e8334",
+    "focused_tests": {
+      "tests": 29,
+      "skips": 0,
+      "result": "OK",
+      "seconds": 0.518
+    },
+    "full_followup": "Distinct corrective source and actual results are recorded in the delivery PR and its exact-head Actions artifacts."
+  },
+  "routine_ci": {
+    "merge_commit": "70e70e23b329050b794fd5c4b9f3425e3c05c3d1",
+    "tree": "b805db17bc6396f6337ff2247d9be96ce288270d",
+    "runs": [
+      {
+        "id": 48186569083,
+        "name": "CPU conformance",
+        "linux": {
+          "tests": 1452,
+          "skips": 398,
+          "seconds": 65.593,
+          "result": "OK"
+        },
+        "windows": {
+          "tests": 1452,
+          "skips": 422,
+          "seconds": 124.324,
+          "result": "OK"
+        }
+      },
+      {
+        "id": 48186568978,
+        "name": "Pinned host conformance",
+        "tests": 1452,
+        "skips": 304,
+        "seconds": 125.628,
+        "result": "OK"
+      },
+      {
+        "id": 48186569185,
+        "name": "Optional CPU learning conformance",
+        "tests": 1452,
+        "skips": 6,
+        "seconds": 222.646,
+        "result": "OK"
+      },
+      {
+        "id": 48186569111,
+        "name": "4LY bridge actual-host conformance",
+        "confirmed_physical_ticks": 20,
+        "reserved_ticks": 20,
+        "result": "success",
+        "host_commit": "9935d5696721d2c72a8273ea70454ab0c5b11361",
+        "evidence_sha256": "dadad5b3dba009ecd838de61100e6d62de6c404f23401da150c5a73d6106bac8"
+      },
+      {
+        "id": 48186569033,
+        "name": "4LY experiment admission package",
+        "result": "success",
+        "admitted": false
+      },
+      {
+        "id": 48186569117,
+        "name": "Jolt v3 memory envelope — nonexperimental",
+        "result": "success"
+      },
+      {
+        "id": 48186569105,
+        "name": "docs",
+        "result": "success"
+      }
+    ],
+    "limits": "Existing routine CI includes native host execution and synthetic learning software checks. It is not a new physical or learned experiment. New campaign zero-host/zero-optimizer counts do not describe routine CI. Routine pinned-host/optional-learning host lineage is f2e34cf9b6fbaa5d9dedf9aa2cbc721a87472497, distinct from 4LY #249. CPU hardware models are unreported in routine logs."
+  },
+  "raw_evidence": {
+    "contents": "Every retained geometry row/failure, 252 full gzip control traces per OS, scores, declarations, source closure, reservations, terminal receipts, software logs and replay results.",
+    "artifact_url_pattern": "https://github.com/techrote/neural-cyber-automata/actions/runs/48186569595/artifacts/{artifact}",
+    "hosted_retention_days": 30,
+    "first_artifact_expiry_utc": "2027-01-07",
+    "durable_owner_copy": "Complete byte-identical first-run ZIPs delivered to the owner separately; no private download tokens in this repository.",
+    "committed_summary_note": "linux-first-stdout-report.json and windows-first-stdout-report.json are extracted structured stdout, not byte-identical full report.json; original report hashes above identify the full archives."
+  },
+  "evidence_limits": [
+    "generated public geometry and reduced-order mathematical plant only",
+    "not articulated contact, physical transfer, learned skill or sealed qualification",
+    "all original failures retained",
+    "same identities repeated across operating systems are not new independent cases",
+    "review by the three task specialists is not external admission",
+    "initial local raw baseline log lost in executor reset; terminal summary only retained"
+  ]
+}

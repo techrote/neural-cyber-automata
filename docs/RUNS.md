@@ -3,10 +3,12 @@ title: Run ledger
 kind: evidence
 summary: Immutable training and benchmark provenance ledger, with source identities and evidence limits.
 owns: [runs.ledger]
-verified: 2026-10-25
+verified: 2026-12-08
 ---
 
 # Run ledger
+
+The [8 December embodied development record](evidence/2026-12-08-embodied-intelligence.md) retains two separately accounted Linux/Windows public invocations at `8d957e265ed4d51816c6754d137e49e0a99ef342`, tree `b805db17bc6396f6337ff2247d9be96ce288270d`, run [48186569595](https://github.com/techrote/neural-cyber-automata/actions/runs/48186569595). Each consumes 7,696 geometry calls and 252 mathematical control trials, with every seed and all failures retained; combined totals are 15,392 calls, 504 trials, 453,600 reserved / 429,716 confirmed fixture ticks and 71,640 decisions. Geometry gains 235/1,920 matched projections with zero error regressions, but one original arithmetic solved-claim defect remains in each archive. Control improves 66/126 to 108/126, with all 18 impossible walls retained. Neither result is physical or official-final qualification. [Archive/report hashes and subsequent-source accounting](evidence/embodied-intelligence-001/evidence-index.json), [commands](EMBODIED_INTELLIGENCE.md) and the Draft PR preserve separate corrective CI invocations, the lost initial local raw log, and unchanged historical admission.
 
 The [4LY-004 preparation](FLIGHT_LEARNING.md) now includes accepted
 actual-host bridge qualification and a separate software-only experiment-

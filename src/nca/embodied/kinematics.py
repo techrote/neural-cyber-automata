@@ -84,11 +84,14 @@ class IKControlResult(Record):
     candidate_count: int = 0
     reachability: Literal["reachable", "outside_annulus", "joint_limited", "unknown"] = "unknown"
     active_limits: tuple[int, ...] = ()
+    roundoff_allowance_cells: float = 0.0
     feature_encoding: Literal["embodied-two-link-v1"] = ENCODING_VERSION
     evidence_kind: Literal["nominal_geometry"] = "nominal_geometry"
     schema_version: Literal[1] = 1
 
     def validate(self) -> None:
+        if self.roundoff_allowance_cells < 0:
+            raise ContractError("embodied_result", "arithmetic allowance must be nonnegative")
         if self.candidate_count < 0 or any(i not in (0, 1) for i in self.active_limits):
             raise ContractError("embodied_result", "invalid candidate or active-bound accounting")
         values = (self.configuration, self.point_root, self.residual_cells, self.residual_relative)
@@ -221,6 +224,21 @@ class GuardedTwoLink:
         if self.tolerance == 0.:
             raise ContractError("embodied_config", "relative tolerance underflows at this morphology scale")
         self.roundoff = 64 * math.ulp(self.reach)
+        self._operand_scale = math.hypot(*chain.effector_local) + sum(
+            math.hypot(*joint.parent_anchor) + math.hypot(*joint.child_anchor)
+            for joint in chain.joints)
+
+    def _guard_allowance(self, target: tuple[float, float]) -> float:
+        """Conservative engineering allowance, not a formal libm error bound.
+
+        Two rotations, anchor accumulation and a norm can round differently
+        from an independently composed FK, especially after near-equal links
+        cancel. Reserve 64 binary64 ulps at their coordinate/anchor operand
+        scale before asserting a tolerance pass. This never changes the raw
+        residual, candidate pose, requested tolerance or witness threshold.
+        External world-frame conversion has its own representational limits.
+        """
+        return 64 * math.ulp(max(self._operand_scale, abs(target[0]), abs(target[1])))
 
     def _point(self, q: tuple[float, float]) -> tuple[float, float]:
         a, b = _rotate(self.a, q[0]), _rotate(self.b, q[0] + q[1])
@@ -288,7 +306,7 @@ class GuardedTwoLink:
                       and min(abs(math.sin(q[1] + self.phi_b - self.phi_a))
                               for q in (current, proposed)) > 1e-3):
                     proposal_status = "branch_discontinuity"
-                elif math.dist(self._point(proposed), target) > self.tolerance:
+                elif math.dist(self._point(proposed), target) + self._guard_allowance(target) > self.tolerance:
                     proposal_status = "residual"
                 elif posture is None:
                     return self._result(proposed, target, lo, hi, "solved", "proposal", "accepted", 1,
@@ -380,12 +398,23 @@ class GuardedTwoLink:
                 reachability, reason) -> IKControlResult:
         point = self._point(q)
         residual = math.dist(point, target)
+        allowance = self._guard_allowance(target)
+        if status == "solved" and residual + allowance > self.tolerance:
+            # Keep the selected pose and measured residual. A rounded value at
+            # the tolerance boundary is insufficient for a solved assertion.
+            status, source = "projected", "projection"
+            radius = math.dist(target, self.center)
+            outside = (radius < abs(self.length_a - self.length_b) - self.roundoff
+                       or radius > self.reach + self.roundoff)
+            reachability = "outside_annulus" if outside else "unknown"
+            reason += "; nominal tolerance boundary is numerically uncertified"
         return IKControlResult(
             status, reason, q, point, residual, residual / self.reach, source, proposal_status,
             source == "proposal", proposal_status not in ("not_supplied", "accepted"), self._branch(q),
             candidate_count, reachability,
             tuple(i for i, (v, lo, hi) in enumerate(zip(q, lower, upper))
                   if min(abs(v - lo), abs(v - hi)) <= 1e-12),
+            roundoff_allowance_cells=allowance,
         )
 
 

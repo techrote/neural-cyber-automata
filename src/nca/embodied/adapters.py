@@ -90,9 +90,15 @@ class GuardedIKAdapter:
             values = positions
         pose = nominal_pose(profile, dict(zip(profile.solver_joint_ids, positions)))
         residual = math.dist(pose.point, target.point_root)
+        reason = diagnostic.reason
+        if residual <= target.tolerance_cells and diagnostic.status != "solved":
+            # Frozen IKResult requires solved iff its own nominal FK meets
+            # tolerance. Keep the bounded pose, and expose arithmetic confidence
+            # separately without inventing nonfinite input or changing the wire.
+            reason = "legacy nominal tolerance met; roundoff confidence not certified: " + reason
         result = IKResult(
             target.sha256, self.id, "solved" if residual <= target.tolerance_cells else "best_effort",
-            diagnostic.reason, JointReference(profile.solver_joint_ids, values, target.output_kind),
+            reason[:512], JointReference(profile.solver_joint_ids, values, target.output_kind),
             pose.point, residual, pose.orientation_radians, used_fallback=diagnostic.fallback_used,
         )
         result.validate_against(profile, target, observation, authority)
