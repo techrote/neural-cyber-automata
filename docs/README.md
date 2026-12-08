@@ -3,7 +3,7 @@ title: Documentation map
 kind: navigation
 summary: Where to find current state, the ACT-004 research design and its execution programme.
 owns: [docs.map]
-verified: 2026-10-22
+verified: 2026-12-08
 ---
 
 # Documentation map
@@ -12,6 +12,8 @@ Flight-learning #74: [Trainer preparation](FLIGHT_LEARNING.md), [prospective pre
 
 | Question | Owning page |
 |---|---|
+| What governs the opt-in embodied-control development mission? | [Authority and boundaries](decisions/2026-12-08-embodied-intelligence.md) |
+| How do I run and audit opt-in embodied control? | [CPU operations and physical boundary](EMBODIED_INTELLIGENCE.md), [measured public development evidence](evidence/2026-12-08-embodied-intelligence.md) |
 | What exists now? | [STATE.md](STATE.md) |
 | How do we preflight and dispatch the *actual* Jolt-003 training run? | [Manual admitted long-run workflow and single-use claim](LEARN_JOLT_003_RUNBOOK.md#github-actions-long-run-dispatch) |
 | What changed in the mission and old tasks? | [SCOPE_AND_MIGRATION.md](SCOPE_AND_MIGRATION.md) |

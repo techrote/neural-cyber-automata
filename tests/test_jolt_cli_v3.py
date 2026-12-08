@@ -200,7 +200,11 @@ class ClosedInventoryV3Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)
             self.fixture(folder)
-            with socket.socket(socket.AF_UNIX) as endpoint:
+            try:
+                endpoint = socket.socket(socket.AF_UNIX)
+            except PermissionError:
+                self.skipTest("execution sandbox forbids creating a UNIX socket")
+            with endpoint:
                 try:
                     endpoint.bind(str(folder / "extra-socket"))
                 except PermissionError:

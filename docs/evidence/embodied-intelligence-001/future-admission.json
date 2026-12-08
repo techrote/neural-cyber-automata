@@ -1,0 +1,134 @@
+{
+  "schema": "embodied-future-admission/v1",
+  "disposition": "Experimental / Draft / HOLD",
+  "admitted": false,
+  "packet_is_not_approval": true,
+  "accepted_main": "8767b1cdd4511ace5092dd2b016117eb52af0f7d",
+  "public_development_source": {
+    "commit": "8d957e265ed4d51816c6754d137e49e0a99ef342",
+    "tree": "b805db17bc6396f6337ff2247d9be96ce288270d",
+    "closure_sha256": "5cc8ef7f7667fc15a7042c0a69cc14d8d0e889f4abae12a58444bcc4efa7254b"
+  },
+  "proposed_physical_source": null,
+  "independent_execution_review": null,
+  "owner_physical_allocation": null,
+  "calibrated_actuator_mapping": null,
+  "host_morphology_export": null,
+  "independent_final_custody": null,
+  "official_final_protocol": null,
+  "continuous_physical_resource_guard_review": null,
+  "current_authorized_scope": [
+    "opt-in CPU source changes",
+    "generated public geometry",
+    "mathematical control fixtures",
+    "bounded synthetic software tests",
+    "existing routine repository conformance"
+  ],
+  "excluded_without_new_applicable_authority": [
+    "protected learner-final access or derivation",
+    "reserved teacher capture or training",
+    "CUDA or paid inference",
+    "experimental physical host allocation",
+    "official final qualification",
+    "merge or deployment"
+  ],
+  "required_physical_package": [
+    {
+      "record": "exact host/source/runtime identities",
+      "why": "Bind current body geometry, true contact/actuator semantics, accepted host and source closure; PR87 remains unmerged."
+    },
+    {
+      "record": "calibrated morphology and action mapping",
+      "why": "Fixture force/torque and unactuated foot targets do not map to an admitted physical plant."
+    },
+    {
+      "record": "joint/contact/terrain feasibility",
+      "why": "764 of18548 supported candidate foot proposals exceed even unconstrained annulus; actual limits/collision require owner validation."
+    },
+    {
+      "record": "prospective finite single-owner allocation",
+      "why": "Specify exact calls, ticks, process topology, cleanup, independent terminal receipts, output and live resources before execution."
+    },
+    {
+      "record": "external independent execution review",
+      "why": "Task specialists and generated fixtures cannot supply the required independent approval."
+    },
+    {
+      "record": "independent unopened qualification inventory",
+      "why": "Use only if/when a new official protocol is authorized; never reuse consumed IK54 or opened Jolt diagnostics as fresh final."
+    },
+    {
+      "record": "matched physical reference and outcome witness",
+      "why": "Physical host retains state/contact/arrival authority; requested/admitted/actual/passive effects remain distinct."
+    }
+  ],
+  "preserved_programmes": {
+    "IK54": {
+      "head": "8e93c6fb7552a3894bfbe31cc115a8bea63f4e74",
+      "seeds": [
+        41011,
+        42013,
+        43019
+      ],
+      "successes": [
+        255,
+        255,
+        255
+      ],
+      "denominator_per_seed": 280,
+      "required_fraction": 0.95,
+      "p95_cells": [
+        0.114646,
+        0.103742,
+        0.100379
+      ],
+      "p95_bound_cells": 0.06,
+      "p95_relative_bound": 0.01,
+      "cost_ratios": [
+        0.441431,
+        0.531452,
+        0.481342
+      ],
+      "cost_bound": 0.8,
+      "accuracy": "NO-GO",
+      "compound_utility": "NO-GO",
+      "consumed_final": "development-only; unused by this mission"
+    },
+    "learned_morphology": {
+      "required_mean": 0.75,
+      "required_every_seed": 0.5,
+      "primary_direction_frame": {
+        "mean": 0.25,
+        "every_seed_min": 0.125
+      },
+      "world_frame": {
+        "mean": 0.2917,
+        "every_seed_min": 0
+      },
+      "status": "primary failed; original allocation overruns and alternate lineage retained"
+    },
+    "flight_4LY004": {
+      "PR": 88,
+      "status": "preparation only",
+      "accepted_host_249": "9935d5696721d2c72a8273ea70454ab0c5b11361",
+      "teacher_lineage": "#229 preserved",
+      "external_custody_supplied": false,
+      "external_execution_review_supplied": false
+    },
+    "Jolt": {
+      "v4_arrivals": 30,
+      "reference_arrivals": 27,
+      "denominator": 32,
+      "scope": "already-open teacher diagnostic evidence",
+      "LEARN_JOLT_002": "failed allocation; incomplete original owner journals",
+      "LEARN_JOLT_003": "unopened allocation not authorized here"
+    }
+  },
+  "no_training_campaign": {
+    "optimizer_updates": 0,
+    "trainable_weights": null,
+    "learned_proposals_evaluated": 0,
+    "software_only_proposal_smokes": true
+  },
+  "caveat": "This is a reviewable checklist of absent prerequisites. Null fields are not implicit approvals or a request to acquire protected data."
+}

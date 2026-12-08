@@ -1,0 +1,3461 @@
+{
+  "control_complete": true,
+  "control_outcomes": {
+    "by_body": {
+      "asymmetric_leg": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 21,
+          "failure_classes": {
+            "final_position_failed": 9,
+            "final_quiet_window_failed": 9
+          },
+          "final_distance_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.030048059040059895,
+            "p95": 43.789507920738124,
+            "worst": 43.82840425929132
+          },
+          "final_distance_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.001365820865457268,
+            "p95": 1.9904321782153693,
+            "worst": 1.992200193604151
+          },
+          "first_sustained_arrival_tick": {
+            "count": 12,
+            "definition": "nearest rank",
+            "p50": 282,
+            "p95": 300,
+            "worst": 300
+          },
+          "horizontal_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 4,
+            "worst": 4
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 9,
+          "observed_success_fraction": 0.5714285714285714,
+          "observed_unique_trials": 21,
+          "purposeful_displacement_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 55.00061546252829,
+            "p95": 58.912262035596086,
+            "worst": 58.912265635093284
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2.5000279755694677,
+            "p95": 2.677830092527095,
+            "worst": 2.677830256140604
+          },
+          "retained_tick_receipts": 18900,
+          "success_fraction": 0.5714285714285714,
+          "successes": 12,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 21,
+          "failure_classes": {
+            "final_position_failed": 3,
+            "final_quiet_window_failed": 3
+          },
+          "final_distance_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.0010088302329930576,
+            "p95": 43.84963008167871,
+            "worst": 43.88399445240552
+          },
+          "final_distance_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.00004585591968150262,
+            "p95": 1.9931650037126687,
+            "worst": 1.9947270205638872
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 222,
+            "p95": 280,
+            "worst": 280
+          },
+          "horizontal_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 3,
+          "observed_success_fraction": 0.8571428571428571,
+          "observed_unique_trials": 21,
+          "purposeful_displacement_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 55.00003061795442,
+            "p95": 55.92523288944903,
+            "worst": 55.9252328896703
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2.500001391725201,
+            "p95": 2.542056040429501,
+            "worst": 2.542056040439559
+          },
+          "retained_tick_receipts": 18900,
+          "success_fraction": 0.8571428571428571,
+          "successes": 18,
+          "unmeasured_trials": 0
+        }
+      },
+      "heavy_tall": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0,
+            "p95": 4,
+            "worst": 4
+          },
+          "declared_denominator": 21,
+          "failure_classes": {
+            "final_angle_failed": 21,
+            "final_angular_speed_failed": 19,
+            "final_position_failed": 21,
+            "final_quiet_window_failed": 21,
+            "final_speed_failed": 21,
+            "incomplete_or_failed_trial": 21
+          },
+          "final_distance_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 51.69614184196324,
+            "p95": 81.53588119931756,
+            "worst": 81.63160696349772
+          },
+          "final_distance_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1.8462907800701156,
+            "p95": 2.911995757118484,
+            "worst": 2.915414534410633
+          },
+          "first_sustained_arrival_tick": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "worst": null
+          },
+          "horizontal_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0,
+            "p95": 1,
+            "worst": 1
+          },
+          "incomplete_trials": 21,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 21,
+          "observed_success_fraction": 0,
+          "observed_unique_trials": 21,
+          "purposeful_displacement_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 41.38499794867305,
+            "p95": 125.52196396619256,
+            "worst": 129.58766150750603
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1.4780356410240376,
+            "p95": 4.482927284506877,
+            "worst": 4.6281307681252155
+          },
+          "retained_tick_receipts": 6958,
+          "success_fraction": 0,
+          "successes": 0,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 21,
+          "failure_classes": {
+            "final_position_failed": 3,
+            "final_quiet_window_failed": 3
+          },
+          "final_distance_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.025410456185221558,
+            "p95": 55.73549185566388,
+            "worst": 55.83527340717821
+          },
+          "final_distance_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.0009075162923293413,
+            "p95": 1.9905532805594244,
+            "worst": 1.9941169073992218
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 214,
+            "p95": 278,
+            "worst": 278
+          },
+          "horizontal_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 3,
+          "observed_success_fraction": 0.8571428571428571,
+          "observed_unique_trials": 21,
+          "purposeful_displacement_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 70.00003051538702,
+            "p95": 71.26195830921408,
+            "worst": 71.26195830925899
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2.500001089835251,
+            "p95": 2.5450699396147884,
+            "worst": 2.5450699396163925
+          },
+          "retained_tick_receipts": 18900,
+          "success_fraction": 0.8571428571428571,
+          "successes": 18,
+          "unmeasured_trials": 0
+        }
+      },
+      "light_short": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 135,
+            "p95": 138,
+            "worst": 142
+          },
+          "declared_denominator": 21,
+          "failure_classes": {
+            "final_angle_failed": 2,
+            "final_angular_speed_failed": 21,
+            "final_position_failed": 9,
+            "final_quiet_window_failed": 21,
+            "final_speed_failed": 20
+          },
+          "final_distance_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.23166592698481742,
+            "p95": 27.703150308631788,
+            "worst": 28.097333279587964
+          },
+          "final_distance_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.016547566213201245,
+            "p95": 1.9787964506165563,
+            "worst": 2.006952377113426
+          },
+          "first_sustained_arrival_tick": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "worst": null
+          },
+          "horizontal_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 2,
+            "worst": 2
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 21,
+          "observed_success_fraction": 0,
+          "observed_unique_trials": 21,
+          "purposeful_displacement_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 34.99999993858649,
+            "p95": 39.89314956606695,
+            "worst": 39.9015173074521
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2.499999995613321,
+            "p95": 2.8495106832904966,
+            "worst": 2.850108379103722
+          },
+          "retained_tick_receipts": 18900,
+          "success_fraction": 0,
+          "successes": 0,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 21,
+          "failure_classes": {
+            "final_position_failed": 3,
+            "final_quiet_window_failed": 3
+          },
+          "final_distance_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.000032556654465864835,
+            "p95": 28.085943957958197,
+            "worst": 28.113293361201755
+          },
+          "final_distance_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.0000023254753189903455,
+            "p95": 2.0061388541398713,
+            "worst": 2.0080923829429826
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 256,
+            "p95": 283,
+            "worst": 283
+          },
+          "horizontal_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 3,
+          "observed_success_fraction": 0.8571428571428571,
+          "observed_unique_trials": 21,
+          "purposeful_displacement_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 35.00003072933212,
+            "p95": 35.5719282237044,
+            "worst": 35.571928224454254
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2.500002194952294,
+            "p95": 2.5408520159788854,
+            "worst": 2.5408520160324466
+          },
+          "retained_tick_receipts": 18900,
+          "success_fraction": 0.8571428571428571,
+          "successes": 18,
+          "unmeasured_trials": 0
+        }
+      },
+      "narrow_support": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 21,
+          "failure_classes": {
+            "final_position_failed": 3,
+            "final_quiet_window_failed": 3
+          },
+          "final_distance_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.000030724449473499245,
+            "p95": 39.9770385160662,
+            "worst": 40.004510892222356
+          },
+          "final_distance_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.0000015362224736749623,
+            "p95": 1.9988519258033102,
+            "worst": 2.000225544611118
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 225,
+            "p95": 279,
+            "worst": 279
+          },
+          "horizontal_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 3,
+          "observed_success_fraction": 0.8571428571428571,
+          "observed_unique_trials": 21,
+          "purposeful_displacement_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 50.00003064817197,
+            "p95": 50.841926031777334,
+            "worst": 50.84192603280996
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2.5000015324085987,
+            "p95": 2.5420963015888667,
+            "worst": 2.542096301640498
+          },
+          "retained_tick_receipts": 18900,
+          "success_fraction": 0.8571428571428571,
+          "successes": 18,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 21,
+          "failure_classes": {
+            "final_position_failed": 3,
+            "final_quiet_window_failed": 3
+          },
+          "final_distance_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.000030724449473499245,
+            "p95": 39.9770385160662,
+            "worst": 40.004510892222356
+          },
+          "final_distance_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.0000015362224736749623,
+            "p95": 1.9988519258033102,
+            "worst": 2.000225544611118
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 225,
+            "p95": 279,
+            "worst": 279
+          },
+          "horizontal_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 3,
+          "observed_success_fraction": 0.8571428571428571,
+          "observed_unique_trials": 21,
+          "purposeful_displacement_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 50.00003064817197,
+            "p95": 50.841926031777334,
+            "worst": 50.84192603280996
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2.5000015324085987,
+            "p95": 2.5420963015888667,
+            "worst": 2.542096301640498
+          },
+          "retained_tick_receipts": 18900,
+          "success_fraction": 0.8571428571428571,
+          "successes": 18,
+          "unmeasured_trials": 0
+        }
+      },
+      "nominal": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 21,
+          "failure_classes": {
+            "final_position_failed": 3,
+            "final_quiet_window_failed": 3
+          },
+          "final_distance_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.0027861696083943594,
+            "p95": 39.9770385160662,
+            "worst": 40.004510892222356
+          },
+          "final_distance_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.00013930848041971797,
+            "p95": 1.9988519258033102,
+            "worst": 2.000225544611118
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 225,
+            "p95": 280,
+            "worst": 280
+          },
+          "horizontal_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 3,
+          "observed_success_fraction": 0.8571428571428571,
+          "observed_unique_trials": 21,
+          "purposeful_displacement_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 50.00003064817197,
+            "p95": 50.876766169132175,
+            "worst": 50.876766169739845
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2.5000015324085987,
+            "p95": 2.5438383084566087,
+            "worst": 2.5438383084869924
+          },
+          "retained_tick_receipts": 18900,
+          "success_fraction": 0.8571428571428571,
+          "successes": 18,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 21,
+          "failure_classes": {
+            "final_position_failed": 3,
+            "final_quiet_window_failed": 3
+          },
+          "final_distance_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.0027861696083943594,
+            "p95": 39.9770385160662,
+            "worst": 40.004510892222356
+          },
+          "final_distance_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.00013930848041971797,
+            "p95": 1.9988519258033102,
+            "worst": 2.000225544611118
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 225,
+            "p95": 280,
+            "worst": 280
+          },
+          "horizontal_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 3,
+          "observed_success_fraction": 0.8571428571428571,
+          "observed_unique_trials": 21,
+          "purposeful_displacement_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 50.00003064817197,
+            "p95": 50.876766169132175,
+            "worst": 50.876766169739845
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2.5000015324085987,
+            "p95": 2.5438383084566087,
+            "worst": 2.5438383084869924
+          },
+          "retained_tick_receipts": 18900,
+          "success_fraction": 0.8571428571428571,
+          "successes": 18,
+          "unmeasured_trials": 0
+        }
+      },
+      "top_heavy": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 21,
+          "failure_classes": {
+            "final_position_failed": 3,
+            "final_quiet_window_failed": 3
+          },
+          "final_distance_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.00028681533720583465,
+            "p95": 39.97703851606622,
+            "worst": 40.00451089222238
+          },
+          "final_distance_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.000014340766860291732,
+            "p95": 1.998851925803311,
+            "worst": 2.000225544611119
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 250,
+            "p95": 280,
+            "worst": 280
+          },
+          "horizontal_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 3,
+          "observed_success_fraction": 0.8571428571428571,
+          "observed_unique_trials": 21,
+          "purposeful_displacement_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 50.00003064817197,
+            "p95": 50.87676616918673,
+            "worst": 50.87676616979712
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2.5000015324085987,
+            "p95": 2.5438383084593363,
+            "worst": 2.543838308489856
+          },
+          "retained_tick_receipts": 18900,
+          "success_fraction": 0.8571428571428571,
+          "successes": 18,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 21,
+          "failure_classes": {
+            "final_position_failed": 3,
+            "final_quiet_window_failed": 3
+          },
+          "final_distance_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.017020250172775385,
+            "p95": 39.9770385160662,
+            "worst": 40.004510892222356
+          },
+          "final_distance_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 0.0008510125086387693,
+            "p95": 1.9988519258033102,
+            "worst": 2.000225544611118
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 225,
+            "p95": 281,
+            "worst": 281
+          },
+          "horizontal_velocity_reversals": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 3,
+          "observed_success_fraction": 0.8571428571428571,
+          "observed_unique_trials": 21,
+          "purposeful_displacement_cells": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 50.00003064817197,
+            "p95": 50.87676616913218,
+            "worst": 50.876766169739845
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 21,
+            "definition": "nearest rank",
+            "p50": 2.5000015324085987,
+            "p95": 2.543838308456609,
+            "worst": 2.5438383084869924
+          },
+          "retained_tick_receipts": 18900,
+          "success_fraction": 0.8571428571428571,
+          "successes": 18,
+          "unmeasured_trials": 0
+        }
+      }
+    },
+    "by_scenario": {
+      "downhill": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 136,
+            "worst": 136
+          },
+          "declared_denominator": 18,
+          "failure_classes": {
+            "final_angle_failed": 3,
+            "final_angular_speed_failed": 5,
+            "final_position_failed": 9,
+            "final_quiet_window_failed": 9,
+            "final_speed_failed": 6,
+            "incomplete_or_failed_trial": 3
+          },
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.4133333944524238,
+            "p95": 59.07393026779719,
+            "worst": 59.07393026779719
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.02066666972262119,
+            "p95": 2.1097832238498997,
+            "worst": 2.1097832238498997
+          },
+          "first_sustained_arrival_tick": {
+            "count": 9,
+            "definition": "nearest rank",
+            "p50": 248,
+            "p95": 250,
+            "worst": 250
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 3,
+            "p95": 4,
+            "worst": 4
+          },
+          "incomplete_trials": 3,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 9,
+          "observed_success_fraction": 0.5,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 50.73031964387134,
+            "p95": 129.58766150750603,
+            "worst": 129.58766150750603
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2.536515982193567,
+            "p95": 4.6281307681252155,
+            "worst": 4.6281307681252155
+          },
+          "retained_tick_receipts": 14361,
+          "success_fraction": 0.5,
+          "successes": 9,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "declared_denominator": 18,
+          "failure_classes": {},
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.2333333990381688,
+            "p95": 0.7733334141657997,
+            "worst": 0.7733334141657997
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.010833330332036118,
+            "p95": 0.02761905050592142,
+            "worst": 0.02761905050592142
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 248,
+            "p95": 249,
+            "worst": 249
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 3,
+            "p95": 3,
+            "worst": 3
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 0,
+          "observed_success_fraction": 1,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 50.73031964387134,
+            "p95": 70.98796172589991,
+            "worst": 70.98796172589991
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2.536515982193567,
+            "p95": 2.542096301640498,
+            "worst": 2.542096301640498
+          },
+          "retained_tick_receipts": 16200,
+          "success_fraction": 1,
+          "successes": 18,
+          "unmeasured_trials": 0
+        }
+      },
+      "flat_forward": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 3,
+            "p95": 136,
+            "worst": 136
+          },
+          "declared_denominator": 18,
+          "failure_classes": {
+            "final_angle_failed": 3,
+            "final_angular_speed_failed": 6,
+            "final_position_failed": 3,
+            "final_quiet_window_failed": 6,
+            "final_speed_failed": 6,
+            "incomplete_or_failed_trial": 3
+          },
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.0006154625373586378,
+            "p95": 31.16113041040219,
+            "worst": 31.16113041040219
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.000027975569879938082,
+            "p95": 1.112897514657221,
+            "worst": 1.112897514657221
+          },
+          "first_sustained_arrival_tick": {
+            "count": 12,
+            "definition": "nearest rank",
+            "p50": 225,
+            "p95": 300,
+            "worst": 300
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 4,
+            "worst": 4
+          },
+          "incomplete_trials": 3,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 6,
+          "observed_success_fraction": 0.6666666666666666,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 50.00002763066002,
+            "p95": 55.00067184365815,
+            "worst": 55.00067184365815
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2.500001381533001,
+            "p95": 2.5000305383480974,
+            "worst": 2.5000305383480974
+          },
+          "retained_tick_receipts": 14121,
+          "success_fraction": 0.6666666666666666,
+          "successes": 12,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 3,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 18,
+          "failure_classes": {},
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.00002780995546036908,
+            "p95": 0.02541045612750543,
+            "worst": 0.02541045612750543
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.0000013917260982747698,
+            "p95": 0.0009075162902680512,
+            "worst": 0.0009075162902680512
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 222,
+            "p95": 257,
+            "worst": 257
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 2,
+            "worst": 2
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 0,
+          "observed_success_fraction": 1,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 50.00002772879468,
+            "p95": 70.00003051538702,
+            "worst": 70.00003051538702
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2.5000013864397337,
+            "p95": 2.500002194952294,
+            "worst": 2.500002194952294
+          },
+          "retained_tick_receipts": 16200,
+          "success_fraction": 1,
+          "successes": 18,
+          "unmeasured_trials": 0
+        }
+      },
+      "flat_mirror": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 3,
+            "p95": 136,
+            "worst": 136
+          },
+          "declared_denominator": 18,
+          "failure_classes": {
+            "final_angle_failed": 3,
+            "final_angular_speed_failed": 6,
+            "final_position_failed": 3,
+            "final_quiet_window_failed": 6,
+            "final_speed_failed": 6,
+            "incomplete_or_failed_trial": 3
+          },
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.0006154625373586378,
+            "p95": 31.16113041040219,
+            "worst": 31.16113041040219
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.000027975569879938082,
+            "p95": 1.112897514657221,
+            "worst": 1.112897514657221
+          },
+          "first_sustained_arrival_tick": {
+            "count": 12,
+            "definition": "nearest rank",
+            "p50": 225,
+            "p95": 300,
+            "worst": 300
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 4,
+            "worst": 4
+          },
+          "incomplete_trials": 3,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 6,
+          "observed_success_fraction": 0.6666666666666666,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 50.00002763066002,
+            "p95": 55.00067184365815,
+            "worst": 55.00067184365815
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2.500001381533001,
+            "p95": 2.5000305383480974,
+            "worst": 2.5000305383480974
+          },
+          "retained_tick_receipts": 14121,
+          "success_fraction": 0.6666666666666666,
+          "successes": 12,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 3,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 18,
+          "failure_classes": {},
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.00002780995546036908,
+            "p95": 0.02541045612750543,
+            "worst": 0.02541045612750543
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.0000013917260982747698,
+            "p95": 0.0009075162902680512,
+            "worst": 0.0009075162902680512
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 222,
+            "p95": 257,
+            "worst": 257
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 2,
+            "worst": 2
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 0,
+          "observed_success_fraction": 1,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 50.00002772879468,
+            "p95": 70.00003051538702,
+            "worst": 70.00003051538702
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2.5000013864397337,
+            "p95": 2.500002194952294,
+            "worst": 2.500002194952294
+          },
+          "retained_tick_receipts": 16200,
+          "success_fraction": 1,
+          "successes": 18,
+          "unmeasured_trials": 0
+        }
+      },
+      "impossible_wall": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0,
+            "p95": 137,
+            "worst": 137
+          },
+          "declared_denominator": 18,
+          "failure_classes": {
+            "final_angle_failed": 3,
+            "final_angular_speed_failed": 6,
+            "final_position_failed": 18,
+            "final_quiet_window_failed": 18,
+            "final_speed_failed": 6,
+            "incomplete_or_failed_trial": 3
+          },
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 39.97703851606622,
+            "p95": 63.21945438135293,
+            "worst": 63.21945438135293
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1.9988519258033102,
+            "p95": 2.2578376564768905,
+            "worst": 2.2578376564768905
+          },
+          "first_sustained_arrival_tick": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "worst": null
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0,
+            "p95": 0,
+            "worst": 0
+          },
+          "incomplete_trials": 3,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 18,
+          "observed_success_fraction": 0,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 15.87542662222372,
+            "p95": 17.738944999332315,
+            "worst": 17.738944999332315
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.793771331111186,
+            "p95": 0.8120219235783201,
+            "worst": 0.8120219235783201
+          },
+          "retained_tick_receipts": 14417,
+          "success_fraction": 0,
+          "successes": 0,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0,
+            "p95": 0,
+            "worst": 0
+          },
+          "declared_denominator": 18,
+          "failure_classes": {
+            "final_position_failed": 18,
+            "final_quiet_window_failed": 18
+          },
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 39.9770385160662,
+            "p95": 55.83527340717821,
+            "worst": 55.83527340717821
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1.9947270205638872,
+            "p95": 2.0080923829429826,
+            "worst": 2.0080923829429826
+          },
+          "first_sustained_arrival_tick": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "worst": null
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0,
+            "p95": 0,
+            "worst": 0
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 18,
+          "observed_success_fraction": 0,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 15.87542662222372,
+            "p95": 22.577072106821518,
+            "worst": 22.577072106821518
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.793771331111186,
+            "p95": 0.8063240038150542,
+            "worst": 0.8063240038150542
+          },
+          "retained_tick_receipts": 16200,
+          "success_fraction": 0,
+          "successes": 0,
+          "unmeasured_trials": 0
+        }
+      },
+      "low_obstacle": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 137,
+            "worst": 137
+          },
+          "declared_denominator": 18,
+          "failure_classes": {
+            "final_angle_failed": 3,
+            "final_angular_speed_failed": 6,
+            "final_position_failed": 3,
+            "final_quiet_window_failed": 6,
+            "final_speed_failed": 6,
+            "incomplete_or_failed_trial": 3
+          },
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.0006997161758761095,
+            "p95": 51.91103345405187,
+            "worst": 51.91103345405187
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.000031805280721641345,
+            "p95": 1.8539654805018524,
+            "worst": 1.8539654805018524
+          },
+          "first_sustained_arrival_tick": {
+            "count": 12,
+            "definition": "nearest rank",
+            "p50": 207,
+            "p95": 281,
+            "worst": 281
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 2,
+            "worst": 2
+          },
+          "incomplete_trials": 3,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.9511111111111111,
+            "p95": 0.9622222222222222,
+            "worst": 0.9622222222222222
+          },
+          "observed_failures": 6,
+          "observed_success_fraction": 0.6666666666666666,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 50.193255816871094,
+            "p95": 55.21325781945964,
+            "worst": 55.21325781945964
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2.509662331297777,
+            "p95": 2.5096935372481655,
+            "worst": 2.5096935372481655
+          },
+          "retained_tick_receipts": 15372,
+          "success_fraction": 0.6666666666666666,
+          "successes": 12,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 2,
+            "worst": 2
+          },
+          "declared_denominator": 18,
+          "failure_classes": {},
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.000032414674869597175,
+            "p95": 0.028055179906025445,
+            "worst": 0.028055179906025445
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.0000017056010395151643,
+            "p95": 0.0010019707109294802,
+            "worst": 0.0010019707109294802
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 207,
+            "p95": 214,
+            "worst": 214
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 2,
+            "worst": 2
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.9477777777777778,
+            "p95": 0.9522222222222222,
+            "worst": 0.9522222222222222
+          },
+          "observed_failures": 0,
+          "observed_success_fraction": 1,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 50.193257242132454,
+            "p95": 70.26856928070505,
+            "worst": 70.26856928070505
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2.5096627909976235,
+            "p95": 2.5096636381543327,
+            "worst": 2.5096636381543327
+          },
+          "retained_tick_receipts": 16200,
+          "success_fraction": 1,
+          "successes": 18,
+          "unmeasured_trials": 0
+        }
+      },
+      "support_loss": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 142,
+            "worst": 142
+          },
+          "declared_denominator": 18,
+          "failure_classes": {
+            "final_angle_failed": 3,
+            "final_angular_speed_failed": 6,
+            "final_position_failed": 3,
+            "final_quiet_window_failed": 6,
+            "final_speed_failed": 6,
+            "incomplete_or_failed_trial": 3
+          },
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 8.065143291513791e-7,
+            "p95": 18.49827688680859,
+            "worst": 18.49827688680859
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 4.0325716457568954e-8,
+            "p95": 0.6606527459574496,
+            "worst": 0.6606527459574496
+          },
+          "first_sustained_arrival_tick": {
+            "count": 12,
+            "definition": "nearest rank",
+            "p50": 279,
+            "p95": 282,
+            "worst": 282
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 2,
+            "worst": 2
+          },
+          "incomplete_trials": 3,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.9188888888888889,
+            "p95": 0.9222222222222223,
+            "worst": 0.9222222222222223
+          },
+          "observed_failures": 6,
+          "observed_success_fraction": 0.6666666666666666,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 30.000000207832127,
+            "p95": 55.80383402517476,
+            "worst": 55.80383402517476
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1.5000000095435004,
+            "p95": 1.99299407232767,
+            "worst": 1.99299407232767
+          },
+          "retained_tick_receipts": 14706,
+          "success_fraction": 0.6666666666666666,
+          "successes": 12,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 2,
+            "worst": 2
+          },
+          "declared_denominator": 18,
+          "failure_classes": {},
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1.937704254828532e-7,
+            "p95": 2.39536706914123e-7,
+            "worst": 2.39536706914123e-7
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 9.543500389952443e-9,
+            "p95": 1.7109764779580213e-8,
+            "worst": 1.7109764779580213e-8
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 280,
+            "p95": 283,
+            "worst": 283
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 2,
+            "worst": 2
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.9188888888888889,
+            "p95": 0.92,
+            "worst": 0.92
+          },
+          "observed_failures": 0,
+          "observed_success_fraction": 1,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 30.000000203279168,
+            "p95": 42.00000015642326,
+            "worst": 42.00000015642326
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1.5000000095435004,
+            "p95": 1.5000000171097647,
+            "worst": 1.5000000171097647
+          },
+          "retained_tick_receipts": 16200,
+          "success_fraction": 1,
+          "successes": 18,
+          "unmeasured_trials": 0
+        }
+      },
+      "uphill": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 136,
+            "worst": 136
+          },
+          "declared_denominator": 18,
+          "failure_classes": {
+            "final_angle_failed": 5,
+            "final_angular_speed_failed": 5,
+            "final_position_failed": 9,
+            "final_quiet_window_failed": 9,
+            "final_speed_failed": 5,
+            "incomplete_or_failed_trial": 3
+          },
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.4133332952565792,
+            "p95": 81.63160696349772,
+            "worst": 81.63160696349772
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.02066666476282896,
+            "p95": 2.915414534410633,
+            "worst": 2.915414534410633
+          },
+          "first_sustained_arrival_tick": {
+            "count": 9,
+            "definition": "nearest rank",
+            "p50": 257,
+            "p95": 258,
+            "worst": 258
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 2,
+            "worst": 2
+          },
+          "incomplete_trials": 3,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 9,
+          "observed_success_fraction": 0.5,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 50.76515978080122,
+            "p95": 52.855710888963934,
+            "worst": 52.855710888963934
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2.538257989040061,
+            "p95": 2.850108379103722,
+            "worst": 2.850108379103722
+          },
+          "retained_tick_receipts": 14360,
+          "success_fraction": 0.5,
+          "successes": 9,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "declared_denominator": 18,
+          "failure_classes": {},
+          "final_distance_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.2333332841402978,
+            "p95": 0.7733332556694226,
+            "worst": 0.7733332556694226
+          },
+          "final_distance_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 0.010833335327269315,
+            "p95": 0.027619044845336522,
+            "worst": 0.027619044845336522
+          },
+          "first_sustained_arrival_tick": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 257,
+            "p95": 262,
+            "worst": 262
+          },
+          "horizontal_velocity_reversals": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 2,
+            "worst": 2
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 0,
+          "observed_success_fraction": 1,
+          "observed_unique_trials": 18,
+          "purposeful_displacement_cells": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 50.876766169132175,
+            "p95": 71.26195830925899,
+            "worst": 71.26195830925899
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 18,
+            "definition": "nearest rank",
+            "p50": 2.542056040439559,
+            "p95": 2.5450699396163925,
+            "worst": 2.5450699396163925
+          },
+          "retained_tick_receipts": 16200,
+          "success_fraction": 1,
+          "successes": 18,
+          "unmeasured_trials": 0
+        }
+      }
+    },
+    "by_seed": {
+      "3907": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 133,
+            "worst": 137
+          },
+          "declared_denominator": 42,
+          "failure_classes": {
+            "final_angle_failed": 8,
+            "final_angular_speed_failed": 14,
+            "final_position_failed": 16,
+            "final_quiet_window_failed": 20,
+            "final_speed_failed": 14,
+            "incomplete_or_failed_trial": 7
+          },
+          "final_distance_cells": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 0.23166592698481742,
+            "p95": 55.045316959182,
+            "worst": 81.63160696349772
+          },
+          "final_distance_over_leg_length": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 0.016547566213201245,
+            "p95": 2.006952377113426,
+            "worst": 2.915414534410633
+          },
+          "first_sustained_arrival_tick": {
+            "count": 22,
+            "definition": "nearest rank",
+            "p50": 250,
+            "p95": 300,
+            "worst": 300
+          },
+          "horizontal_velocity_reversals": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 4,
+            "worst": 4
+          },
+          "incomplete_trials": 7,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 20,
+          "observed_success_fraction": 0.5238095238095238,
+          "observed_unique_trials": 42,
+          "purposeful_displacement_cells": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 50.00003064817197,
+            "p95": 55.21325781945964,
+            "worst": 125.52196396619256
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2.5000015324085987,
+            "p95": 2.677830256140604,
+            "worst": 4.482927284506877
+          },
+          "retained_tick_receipts": 33786,
+          "success_fraction": 0.5238095238095238,
+          "successes": 22,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 42,
+          "failure_classes": {
+            "final_position_failed": 6,
+            "final_quiet_window_failed": 6
+          },
+          "final_distance_cells": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 0.017020250172775385,
+            "p95": 40.004510892222356,
+            "worst": 55.5970797368443
+          },
+          "final_distance_over_leg_length": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 0.0008510125086387693,
+            "p95": 2.000225544611118,
+            "worst": 2.0080923829429826
+          },
+          "first_sustained_arrival_tick": {
+            "count": 36,
+            "definition": "nearest rank",
+            "p50": 248,
+            "p95": 280,
+            "worst": 282
+          },
+          "horizontal_velocity_reversals": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 6,
+          "observed_success_fraction": 0.8571428571428571,
+          "observed_unique_trials": 42,
+          "purposeful_displacement_cells": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 50.00003064817197,
+            "p95": 70.26808993685215,
+            "worst": 71.26195830921408
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2.5000015324085987,
+            "p95": 2.5438383084869924,
+            "worst": 2.5450699396147884
+          },
+          "retained_tick_receipts": 37800,
+          "success_fraction": 0.8571428571428571,
+          "successes": 36,
+          "unmeasured_trials": 0
+        }
+      },
+      "3911": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 136,
+            "worst": 142
+          },
+          "declared_denominator": 42,
+          "failure_classes": {
+            "final_angle_failed": 7,
+            "final_angular_speed_failed": 13,
+            "final_position_failed": 16,
+            "final_quiet_window_failed": 20,
+            "final_speed_failed": 14,
+            "incomplete_or_failed_trial": 7
+          },
+          "final_distance_cells": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 0.21666660664072235,
+            "p95": 59.07393026779719,
+            "worst": 78.24083172257075
+          },
+          "final_distance_over_leg_length": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 0.013780763505778598,
+            "p95": 2.1097832238498997,
+            "worst": 2.794315418663241
+          },
+          "first_sustained_arrival_tick": {
+            "count": 22,
+            "definition": "nearest rank",
+            "p50": 248,
+            "p95": 299,
+            "worst": 299
+          },
+          "horizontal_velocity_reversals": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 4
+          },
+          "incomplete_trials": 7,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 20,
+          "observed_success_fraction": 0.5238095238095238,
+          "observed_unique_trials": 42,
+          "purposeful_displacement_cells": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 50.00002763066002,
+            "p95": 55.80383402517476,
+            "worst": 129.58766150750603
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2.500001381533001,
+            "p95": 2.6778300040845533,
+            "worst": 4.6281307681252155
+          },
+          "retained_tick_receipts": 33879,
+          "success_fraction": 0.5238095238095238,
+          "successes": 22,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 42,
+          "failure_classes": {
+            "final_position_failed": 6,
+            "final_quiet_window_failed": 6
+          },
+          "final_distance_cells": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 0.000032556654465864835,
+            "p95": 39.867530793603144,
+            "worst": 55.73549185566388
+          },
+          "final_distance_over_leg_length": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 0.0000023254753189903455,
+            "p95": 1.9933765396801573,
+            "worst": 2.00294991111499
+          },
+          "first_sustained_arrival_tick": {
+            "count": 36,
+            "definition": "nearest rank",
+            "p50": 247,
+            "p95": 281,
+            "worst": 283
+          },
+          "horizontal_velocity_reversals": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 6,
+          "observed_success_fraction": 0.8571428571428571,
+          "observed_unique_trials": 42,
+          "purposeful_displacement_cells": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 50.00002763066002,
+            "p95": 70.26856928070505,
+            "worst": 71.2619583027244
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2.500001381533001,
+            "p95": 2.5438383082527167,
+            "worst": 2.5450699393830143
+          },
+          "retained_tick_receipts": 37800,
+          "success_fraction": 0.8571428571428571,
+          "successes": 36,
+          "unmeasured_trials": 0
+        }
+      },
+      "3917": {
+        "fixed_nominal": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 136,
+            "worst": 138
+          },
+          "declared_denominator": 42,
+          "failure_classes": {
+            "final_angle_failed": 8,
+            "final_angular_speed_failed": 13,
+            "final_position_failed": 16,
+            "final_quiet_window_failed": 20,
+            "final_speed_failed": 13,
+            "incomplete_or_failed_trial": 7
+          },
+          "final_distance_cells": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 0.2166666065447701,
+            "p95": 51.853908464118916,
+            "worst": 81.53588119931756
+          },
+          "final_distance_over_leg_length": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 0.01091219517392968,
+            "p95": 1.998851925803311,
+            "worst": 2.911995757118484
+          },
+          "first_sustained_arrival_tick": {
+            "count": 22,
+            "definition": "nearest rank",
+            "p50": 250,
+            "p95": 297,
+            "worst": 297
+          },
+          "horizontal_velocity_reversals": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 4
+          },
+          "incomplete_trials": 7,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 20,
+          "observed_success_fraction": 0.5238095238095238,
+          "observed_unique_trials": 42,
+          "purposeful_displacement_cells": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 50.00002772879468,
+            "p95": 55.21323791876734,
+            "worst": 119.70648354730552
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2.5000013864397337,
+            "p95": 2.677830092527095,
+            "worst": 4.275231555260912
+          },
+          "retained_tick_receipts": 33793,
+          "success_fraction": 0.5238095238095238,
+          "successes": 22,
+          "unmeasured_trials": 0
+        },
+        "morphology_conditioned": {
+          "admitted_action_envelope_violations": 0,
+          "angular_velocity_reversals": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "declared_denominator": 42,
+          "failure_classes": {
+            "final_position_failed": 6,
+            "final_quiet_window_failed": 6
+          },
+          "final_distance_cells": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 0.0010088302329930576,
+            "p95": 39.9770385160662,
+            "worst": 55.83527340717821
+          },
+          "final_distance_over_leg_length": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 0.00004585591968150262,
+            "p95": 1.9988519258033102,
+            "worst": 2.0061388541398713
+          },
+          "first_sustained_arrival_tick": {
+            "count": 36,
+            "definition": "nearest rank",
+            "p50": 248,
+            "p95": 280,
+            "worst": 283
+          },
+          "horizontal_velocity_reversals": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2,
+            "p95": 3,
+            "worst": 3
+          },
+          "incomplete_trials": 0,
+          "integrity_failures": 0,
+          "measured_contact_fraction": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 1,
+            "p95": 1,
+            "worst": 1
+          },
+          "observed_failures": 6,
+          "observed_success_fraction": 0.8571428571428571,
+          "observed_unique_trials": 42,
+          "purposeful_displacement_cells": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 50.00002772879468,
+            "p95": 70.26832022404317,
+            "worst": 71.26195830925899
+          },
+          "purposeful_displacement_over_leg_length": {
+            "count": 42,
+            "definition": "nearest rank",
+            "p50": 2.5000013864397337,
+            "p95": 2.5438383084566087,
+            "worst": 2.5450699396163925
+          },
+          "retained_tick_receipts": 37800,
+          "success_fraction": 0.8571428571428571,
+          "successes": 36,
+          "unmeasured_trials": 0
+        }
+      }
+    },
+    "complete_denominator": true,
+    "disposition": "Experimental / Draft / HOLD",
+    "duplicate_trial_keys": [],
+    "evidence_kind": "mathematical_fixture",
+    "expected_trials": 252,
+    "failed_trial_keys": [
+      [
+        "asymmetric_leg",
+        "downhill",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "asymmetric_leg",
+        "downhill",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "asymmetric_leg",
+        "downhill",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "asymmetric_leg",
+        "impossible_wall",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "asymmetric_leg",
+        "impossible_wall",
+        3907,
+        "morphology_conditioned"
+      ],
+      [
+        "asymmetric_leg",
+        "impossible_wall",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "asymmetric_leg",
+        "impossible_wall",
+        3911,
+        "morphology_conditioned"
+      ],
+      [
+        "asymmetric_leg",
+        "impossible_wall",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "asymmetric_leg",
+        "impossible_wall",
+        3917,
+        "morphology_conditioned"
+      ],
+      [
+        "asymmetric_leg",
+        "uphill",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "asymmetric_leg",
+        "uphill",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "asymmetric_leg",
+        "uphill",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "downhill",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "downhill",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "downhill",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "flat_forward",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "flat_forward",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "flat_forward",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "flat_mirror",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "flat_mirror",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "flat_mirror",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "impossible_wall",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "impossible_wall",
+        3907,
+        "morphology_conditioned"
+      ],
+      [
+        "heavy_tall",
+        "impossible_wall",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "impossible_wall",
+        3911,
+        "morphology_conditioned"
+      ],
+      [
+        "heavy_tall",
+        "impossible_wall",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "impossible_wall",
+        3917,
+        "morphology_conditioned"
+      ],
+      [
+        "heavy_tall",
+        "low_obstacle",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "low_obstacle",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "low_obstacle",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "support_loss",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "support_loss",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "support_loss",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "uphill",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "uphill",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "heavy_tall",
+        "uphill",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "downhill",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "downhill",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "downhill",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "flat_forward",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "flat_forward",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "flat_forward",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "flat_mirror",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "flat_mirror",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "flat_mirror",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "impossible_wall",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "impossible_wall",
+        3907,
+        "morphology_conditioned"
+      ],
+      [
+        "light_short",
+        "impossible_wall",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "impossible_wall",
+        3911,
+        "morphology_conditioned"
+      ],
+      [
+        "light_short",
+        "impossible_wall",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "impossible_wall",
+        3917,
+        "morphology_conditioned"
+      ],
+      [
+        "light_short",
+        "low_obstacle",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "low_obstacle",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "low_obstacle",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "support_loss",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "support_loss",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "support_loss",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "uphill",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "uphill",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "light_short",
+        "uphill",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "narrow_support",
+        "impossible_wall",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "narrow_support",
+        "impossible_wall",
+        3907,
+        "morphology_conditioned"
+      ],
+      [
+        "narrow_support",
+        "impossible_wall",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "narrow_support",
+        "impossible_wall",
+        3911,
+        "morphology_conditioned"
+      ],
+      [
+        "narrow_support",
+        "impossible_wall",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "narrow_support",
+        "impossible_wall",
+        3917,
+        "morphology_conditioned"
+      ],
+      [
+        "nominal",
+        "impossible_wall",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "nominal",
+        "impossible_wall",
+        3907,
+        "morphology_conditioned"
+      ],
+      [
+        "nominal",
+        "impossible_wall",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "nominal",
+        "impossible_wall",
+        3911,
+        "morphology_conditioned"
+      ],
+      [
+        "nominal",
+        "impossible_wall",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "nominal",
+        "impossible_wall",
+        3917,
+        "morphology_conditioned"
+      ],
+      [
+        "top_heavy",
+        "impossible_wall",
+        3907,
+        "fixed_nominal"
+      ],
+      [
+        "top_heavy",
+        "impossible_wall",
+        3907,
+        "morphology_conditioned"
+      ],
+      [
+        "top_heavy",
+        "impossible_wall",
+        3911,
+        "fixed_nominal"
+      ],
+      [
+        "top_heavy",
+        "impossible_wall",
+        3911,
+        "morphology_conditioned"
+      ],
+      [
+        "top_heavy",
+        "impossible_wall",
+        3917,
+        "fixed_nominal"
+      ],
+      [
+        "top_heavy",
+        "impossible_wall",
+        3917,
+        "morphology_conditioned"
+      ]
+    ],
+    "limits": [
+      "All families and all seeds are public development; no withheld generalization claim.",
+      "Impossible-wall and all early failures remain in the declared denominator.",
+      "Missing or duplicate trials are unmeasured, never zero cost or selected successes.",
+      "This aggregates independent fixture witnesses and does not confer physical-host or learning admission."
+    ],
+    "manifest_sha256": "179875ab962f567958b7c331e415b0d3eb73cadc33ab72e80f10c17fc254d2a4",
+    "matched_pairs": {
+      "both_fail": 18,
+      "both_succeed": 66,
+      "candidate_gains": [
+        {
+          "body_id": "light_short",
+          "scenario_id": "flat_forward",
+          "seed": 3907
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "flat_forward",
+          "seed": 3911
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "flat_forward",
+          "seed": 3917
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "flat_mirror",
+          "seed": 3907
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "flat_mirror",
+          "seed": 3911
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "flat_mirror",
+          "seed": 3917
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "uphill",
+          "seed": 3907
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "uphill",
+          "seed": 3911
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "uphill",
+          "seed": 3917
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "downhill",
+          "seed": 3907
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "downhill",
+          "seed": 3911
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "downhill",
+          "seed": 3917
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "low_obstacle",
+          "seed": 3907
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "low_obstacle",
+          "seed": 3911
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "low_obstacle",
+          "seed": 3917
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "support_loss",
+          "seed": 3907
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "support_loss",
+          "seed": 3911
+        },
+        {
+          "body_id": "light_short",
+          "scenario_id": "support_loss",
+          "seed": 3917
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "flat_forward",
+          "seed": 3907
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "flat_forward",
+          "seed": 3911
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "flat_forward",
+          "seed": 3917
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "flat_mirror",
+          "seed": 3907
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "flat_mirror",
+          "seed": 3911
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "flat_mirror",
+          "seed": 3917
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "uphill",
+          "seed": 3907
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "uphill",
+          "seed": 3911
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "uphill",
+          "seed": 3917
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "downhill",
+          "seed": 3907
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "downhill",
+          "seed": 3911
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "downhill",
+          "seed": 3917
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "low_obstacle",
+          "seed": 3907
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "low_obstacle",
+          "seed": 3911
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "low_obstacle",
+          "seed": 3917
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "support_loss",
+          "seed": 3907
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "support_loss",
+          "seed": 3911
+        },
+        {
+          "body_id": "heavy_tall",
+          "scenario_id": "support_loss",
+          "seed": 3917
+        },
+        {
+          "body_id": "asymmetric_leg",
+          "scenario_id": "uphill",
+          "seed": 3907
+        },
+        {
+          "body_id": "asymmetric_leg",
+          "scenario_id": "uphill",
+          "seed": 3911
+        },
+        {
+          "body_id": "asymmetric_leg",
+          "scenario_id": "uphill",
+          "seed": 3917
+        },
+        {
+          "body_id": "asymmetric_leg",
+          "scenario_id": "downhill",
+          "seed": 3907
+        },
+        {
+          "body_id": "asymmetric_leg",
+          "scenario_id": "downhill",
+          "seed": 3911
+        },
+        {
+          "body_id": "asymmetric_leg",
+          "scenario_id": "downhill",
+          "seed": 3917
+        }
+      ],
+      "candidate_regressions": [],
+      "declared_pairs": 126,
+      "missing_pairs": 0,
+      "observed_pairs": 126
+    },
+    "methods": {
+      "fixed_nominal": {
+        "admitted_action_envelope_violations": 0,
+        "angular_velocity_reversals": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 2,
+          "p95": 136,
+          "worst": 142
+        },
+        "declared_denominator": 126,
+        "failure_classes": {
+          "final_angle_failed": 23,
+          "final_angular_speed_failed": 40,
+          "final_position_failed": 48,
+          "final_quiet_window_failed": 60,
+          "final_speed_failed": 41,
+          "incomplete_or_failed_trial": 21
+        },
+        "final_distance_cells": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 0.2190556931810385,
+          "p95": 59.07393026779719,
+          "worst": 81.63160696349772
+        },
+        "final_distance_over_leg_length": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 0.015646835227217038,
+          "p95": 2.1097832238498997,
+          "worst": 2.915414534410633
+        },
+        "first_sustained_arrival_tick": {
+          "count": 66,
+          "definition": "nearest rank",
+          "p50": 250,
+          "p95": 299,
+          "worst": 300
+        },
+        "horizontal_velocity_reversals": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 2,
+          "p95": 4,
+          "worst": 4
+        },
+        "incomplete_trials": 21,
+        "integrity_failures": 0,
+        "measured_contact_fraction": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 1,
+          "p95": 1,
+          "worst": 1
+        },
+        "observed_failures": 60,
+        "observed_success_fraction": 0.5238095238095238,
+        "observed_unique_trials": 126,
+        "purposeful_displacement_cells": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 50.00002763066002,
+          "p95": 55.80383402517476,
+          "worst": 129.58766150750603
+        },
+        "purposeful_displacement_over_leg_length": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 2.500001381533001,
+          "p95": 2.677830256140604,
+          "worst": 4.6281307681252155
+        },
+        "retained_tick_receipts": 101458,
+        "success_fraction": 0.5238095238095238,
+        "successes": 66,
+        "unmeasured_trials": 0
+      },
+      "morphology_conditioned": {
+        "admitted_action_envelope_violations": 0,
+        "angular_velocity_reversals": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 2,
+          "p95": 3,
+          "worst": 3
+        },
+        "declared_denominator": 126,
+        "failure_classes": {
+          "final_position_failed": 18,
+          "final_quiet_window_failed": 18
+        },
+        "final_distance_cells": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 0.0027861696083943594,
+          "p95": 40.004510892222356,
+          "worst": 55.83527340717821
+        },
+        "final_distance_over_leg_length": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 0.00013930848041971797,
+          "p95": 1.9988519258033102,
+          "worst": 2.0080923829429826
+        },
+        "first_sustained_arrival_tick": {
+          "count": 108,
+          "definition": "nearest rank",
+          "p50": 248,
+          "p95": 280,
+          "worst": 283
+        },
+        "horizontal_velocity_reversals": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 2,
+          "p95": 3,
+          "worst": 3
+        },
+        "incomplete_trials": 0,
+        "integrity_failures": 0,
+        "measured_contact_fraction": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 1,
+          "p95": 1,
+          "worst": 1
+        },
+        "observed_failures": 18,
+        "observed_success_fraction": 0.8571428571428571,
+        "observed_unique_trials": 126,
+        "purposeful_displacement_cells": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 50.00002772879468,
+          "p95": 70.26856928070505,
+          "worst": 71.26195830925899
+        },
+        "purposeful_displacement_over_leg_length": {
+          "count": 126,
+          "definition": "nearest rank",
+          "p50": 2.5000015324085987,
+          "p95": 2.5438383084566087,
+          "worst": 2.5450699396163925
+        },
+        "retained_tick_receipts": 113400,
+        "success_fraction": 0.8571428571428571,
+        "successes": 108,
+        "unmeasured_trials": 0
+      }
+    },
+    "missing_or_duplicate_trial_keys": [],
+    "observed_known_score_rows": 252,
+    "official_final": false,
+    "schema": "embodied-control-summary/v1",
+    "unexpected_score_rows": [],
+    "unique_admissible_score_rows": 252
+  },
+  "failure": null,
+  "geometry_complete": true,
+  "geometry_methods": {
+    "existing-analytic-v1": {
+      "actionable_rows": 1542,
+      "all_emitted_error_cells": {
+        "count": 1542,
+        "definition": "nearest rank",
+        "p50": 0,
+        "p95": 3.552713678800501e-15,
+        "worst": 1.0002261407616843e-12
+      },
+      "constraint_violations": 0,
+      "error_denominator_note": "error percentiles include finite retained diagnostic poses; missing outputs remain in success denominator",
+      "failure_classes": {
+        "known_feasible_target_failed": 6
+      },
+      "fallback_rows": 0,
+      "full_request_latency_ms": {
+        "count": 1920,
+        "definition": "nearest rank",
+        "p50": 0.077107,
+        "p95": 0.094838,
+        "worst": 0.188162
+      },
+      "known_feasible_denominator": 1440,
+      "known_feasible_error_cells": {
+        "count": 1434,
+        "definition": "nearest rank",
+        "p50": 0,
+        "p95": 3.552713678800501e-15,
+        "worst": 4.0194366942304644e-14
+      },
+      "known_feasible_error_over_total_link_length": {
+        "count": 1434,
+        "definition": "nearest rank",
+        "p50": 0,
+        "p95": 4.355503409735122e-16,
+        "worst": 9.81025129326275e-15
+      },
+      "known_feasible_fraction": 0.9958333333333333,
+      "known_feasible_successes": 1434,
+      "proposal_rows": 0,
+      "rows": 1920,
+      "status_counts": {
+        "geometrically_infeasible": 306,
+        "joint_limited": 72,
+        "solved": 1542
+      }
+    },
+    "existing-dls-v1": {
+      "actionable_rows": 1805,
+      "all_emitted_error_cells": {
+        "count": 1920,
+        "definition": "nearest rank",
+        "p50": 1.1381400900649532e-7,
+        "p95": 6.027706946270739,
+        "worst": 28.96711070944581
+      },
+      "constraint_violations": 0,
+      "error_denominator_note": "error percentiles include finite retained diagnostic poses; missing outputs remain in success denominator",
+      "failure_classes": {
+        "false_solved_claim": 1,
+        "known_feasible_target_failed": 279,
+        "worse_than_independent_feasible_grid": 33
+      },
+      "fallback_rows": 0,
+      "full_request_latency_ms": {
+        "count": 1920,
+        "definition": "nearest rank",
+        "p50": 1.045867,
+        "p95": 5.23027,
+        "worst": 41.445032
+      },
+      "known_feasible_denominator": 1440,
+      "known_feasible_error_cells": {
+        "count": 1440,
+        "definition": "nearest rank",
+        "p50": 1.2033504859896194e-8,
+        "p95": 3.4891002525062613,
+        "worst": 28.96711070944581
+      },
+      "known_feasible_error_over_total_link_length": {
+        "count": 1440,
+        "definition": "nearest rank",
+        "p50": 5.9668379496485006e-9,
+        "p95": 0.8586758125559657,
+        "worst": 1.655549930585978
+      },
+      "known_feasible_fraction": 0.80625,
+      "known_feasible_successes": 1161,
+      "proposal_rows": 0,
+      "rows": 1920,
+      "status_counts": {
+        "best_effort": 544,
+        "iteration_budget_exhausted": 115,
+        "solved": 1261
+      }
+    },
+    "guarded-two-link-v1": {
+      "actionable_rows": 1920,
+      "all_emitted_error_cells": {
+        "count": 1920,
+        "definition": "nearest rank",
+        "p50": 0,
+        "p95": 2.0582931103063875,
+        "worst": 15.115696808074247
+      },
+      "constraint_violations": 0,
+      "error_denominator_note": "error percentiles include finite retained diagnostic poses; missing outputs remain in success denominator",
+      "failure_classes": {
+        "false_solved_claim": 1
+      },
+      "fallback_rows": 0,
+      "full_request_latency_ms": {
+        "count": 1920,
+        "definition": "nearest rank",
+        "p50": 0.10772,
+        "p95": 0.136435,
+        "worst": 0.253507
+      },
+      "known_feasible_denominator": 1440,
+      "known_feasible_error_cells": {
+        "count": 1440,
+        "definition": "nearest rank",
+        "p50": 0,
+        "p95": 3.2023728339893768e-15,
+        "worst": 5.123796534383003e-14
+      },
+      "known_feasible_error_over_total_link_length": {
+        "count": 1440,
+        "definition": "nearest rank",
+        "p50": 0,
+        "p95": 4.440892098500626e-16,
+        "worst": 1.0247593068766005e-14
+      },
+      "known_feasible_fraction": 1,
+      "known_feasible_successes": 1440,
+      "proposal_rows": 0,
+      "rows": 1920,
+      "status_counts": {
+        "projected": 346,
+        "solved": 1574
+      }
+    },
+    "unconstrained-then-clamp-v1": {
+      "actionable_rows": 1920,
+      "all_emitted_error_cells": {
+        "count": 1920,
+        "definition": "nearest rank",
+        "p50": 0,
+        "p95": 3.038475716342534,
+        "worst": 26.074957861279685
+      },
+      "constraint_violations": 0,
+      "error_denominator_note": "error percentiles include finite retained diagnostic poses; missing outputs remain in success denominator",
+      "failure_classes": {
+        "worse_than_independent_feasible_grid": 47
+      },
+      "fallback_rows": 0,
+      "full_request_latency_ms": {
+        "count": 1920,
+        "definition": "nearest rank",
+        "p50": 0.190945,
+        "p95": 0.213116,
+        "worst": 0.312735
+      },
+      "known_feasible_denominator": 1440,
+      "known_feasible_error_cells": {
+        "count": 1440,
+        "definition": "nearest rank",
+        "p50": 0,
+        "p95": 3.2023728339893768e-15,
+        "worst": 6.705522582399369e-8
+      },
+      "known_feasible_error_over_total_link_length": {
+        "count": 1440,
+        "definition": "nearest rank",
+        "p50": 0,
+        "p95": 3.834883063761191e-16,
+        "worst": 1.6763806455998422e-8
+      },
+      "known_feasible_fraction": 1,
+      "known_feasible_successes": 1440,
+      "proposal_rows": 0,
+      "rows": 1920,
+      "status_counts": {
+        "projected": 344,
+        "solved": 1576
+      }
+    }
+  },
+  "official_final": false,
+  "report_sha256": "13c0fb9a36d5e03337ae6c4797a2344b65cbf1884585df45e332614354e774a5",
+  "software_tests_passed": true,
+  "source": "8d957e265ed4d51816c6754d137e49e0a99ef342",
+  "tree": "b805db17bc6396f6337ff2247d9be96ce288270d"
+}

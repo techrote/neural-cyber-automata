@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "experiment_id": "embodied-intelligence-001-public-geometry-v1",
+  "evidence_kind": "generated_public_development_geometry",
+  "official_final": false,
+  "source_baseline": "8767b1cdd4511ace5092dd2b016117eb52af0f7d",
+  "generation": "sha256-keyed-uniform-v1",
+  "seed_ids": [91111, 91123, 91139],
+  "cases_per_family_seed": 64,
+  "known_feasible_random": 32,
+  "known_feasible_boundary": 16,
+  "workspace_probes": 16,
+  "known_feasible_tolerance_cells": 0.000001,
+  "independent_fk_tolerance_cells": 0.000000001,
+  "projection_grid_points_per_joint": 33,
+  "projection_grid_subset_stride": 4,
+  "methods": ["guarded-two-link-v1", "existing-dls-v1", "existing-analytic-v1", "unconstrained-then-clamp-v1"],
+  "method_order": "rotate-by-case-index",
+  "timing_boundary": "full one-shot request including solver construction, guards, root-frame conversion and fallback; excludes independent scoring and serialization",
+  "timing_warmup_calls_per_method": 4,
+  "max_cases": 1920,
+  "max_policy_calls": 7696,
+  "max_output_bytes": 67108864,
+  "max_elapsed_seconds": 600.0,
+  "max_rss_bytes": 1073741824,
+  "families": [
+    {"id": "equal-open", "partition": "development", "lengths": [1.0, 1.0], "lower": [-3.141592653589793, -3.141592653589793], "upper": [3.141592653589793, 3.141592653589793], "zeros": [0.0, 0.0], "anchor_angle": 0.0, "root_anchor": [0.0, 0.0]},
+    {"id": "long-proximal", "partition": "development", "lengths": [4.0, 1.0], "lower": [-2.7, -2.6], "upper": [2.8, 2.4], "zeros": [0.0, 0.0], "anchor_angle": 0.0, "root_anchor": [0.0, 0.0]},
+    {"id": "long-distal", "partition": "development", "lengths": [1.0, 4.0], "lower": [-2.4, -2.9], "upper": [2.7, 2.7], "zeros": [0.0, 0.0], "anchor_angle": 0.0, "root_anchor": [0.0, 0.0]},
+    {"id": "small-asymmetric", "partition": "development", "lengths": [0.15, 0.08], "lower": [-1.4, -0.9], "upper": [0.6, 2.3], "zeros": [0.1, -0.2], "anchor_angle": 0.0, "root_anchor": [0.0, 0.0]},
+    {"id": "large-offset", "partition": "development", "lengths": [12.0, 7.0], "lower": [-1.7, -2.2], "upper": [1.9, 1.4], "zeros": [0.2, 0.3], "anchor_angle": 0.4, "root_anchor": [2.5, -1.3]},
+    {"id": "narrow-runner-like", "partition": "development", "lengths": [4.95, 1.6007810593582121], "lower": [-0.72, -0.27], "upper": [0.72, 0.27], "zeros": [1.5707963267948966, -0.6747409422235526], "anchor_angle": 0.0, "root_anchor": [3.6, 2.8]},
+    {"id": "mirror-asymmetric", "partition": "public-stress", "lengths": [0.15, 0.08], "lower": [-0.6, -2.3], "upper": [1.4, 0.9], "zeros": [-0.1, 0.2], "anchor_angle": 0.0, "root_anchor": [0.0, 0.0], "mirror_of": "small-asymmetric"},
+    {"id": "negative-branch", "partition": "public-stress", "lengths": [2.5, 1.5], "lower": [-2.8, -2.7], "upper": [1.1, -0.1], "zeros": [-0.2, 0.1], "anchor_angle": -0.3, "root_anchor": [-1.0, 0.5]},
+    {"id": "near-equal-fold", "partition": "public-stress", "lengths": [1.0, 1.000001], "lower": [-3.141592653589793, -3.141592653589793], "upper": [3.141592653589793, 3.141592653589793], "zeros": [0.0, 0.0], "anchor_angle": 0.0, "root_anchor": [0.0, 0.0]},
+    {"id": "translated-rotated", "partition": "public-stress", "lengths": [2.0, 0.5], "lower": [-1.2, -2.4], "upper": [2.4, 1.6], "zeros": [-0.7, 0.8], "anchor_angle": 1.1, "root_anchor": [-4.0, 3.0]}
+  ],
+  "root_frames": [
+    {"position": [0.0, 0.0], "angle_radians": 0.0},
+    {"position": [7.0, -11.0], "angle_radians": 1.5707963267948966},
+    {"position": [-13.0, 5.0], "angle_radians": -2.7},
+    {"position": [100.0, -80.0], "angle_radians": 3.141592653589793}
+  ],
+  "hypotheses": [
+    "Finite two-link geometry with explicit branch and limit handling reaches every generated known-feasible target within the frozen geometric tolerance without refusing difficult valid cases.",
+    "Global constrained projection produces no larger endpoint residual than the matched unconstrained-then-clamp reference on the same feasible joint box; a coarse independent grid may falsify, but cannot prove, global optimality.",
+    "Strict guards reject malformed proposals and unsupported chains without introducing nonfinite or unauthorized outputs; no learned contribution or physical skill is claimed.",
+    "Analytic work may reduce complete request latency relative to existing iterative DLS, but measured cost includes guards, construction, conversion and fallback and has no official IK54 gate meaning."
+  ],
+  "expected_failure_modes": [
+    "Tangent and equal-link folded configurations lose angle precision or arbitrarily change branches.",
+    "Unconstrained IK followed by joint clamping is not generally the nearest feasible endpoint.",
+    "Large root translations amplify cancellation in world-to-root conversion.",
+    "Hard joint stops prevent shortest angular wrap and expose discontinuous legal branch selection.",
+    "A successful geometric request is not evidence of tracking, contact stability, physical transfer or learned competence."
+  ],
+  "boundary": "Entire suite is public and may be used for development. It is independent of all archived IK54, morphology, Jolt and learner-final payloads. No final custody, training admission or physical-host authorization is supplied. All seeds, all emitted rows and every failure are retained; no filtering on candidate outcomes."
+}

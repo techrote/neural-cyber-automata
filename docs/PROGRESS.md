@@ -3,7 +3,7 @@ title: Implementation progress checkpoints
 kind: evidence
 summary: Timestamped checkpoints for the commissioned behaviour and IK implementation programmes.
 owns: [evidence.programme-progress]
-verified: 2026-10-22
+verified: 2026-12-08
 ---
 
 # Implementation progress
@@ -22,7 +22,7 @@ verified: 2026-10-22
   failure, complete negative v2 evidence and accepted archive audits.
 - [21 October learning checkpoints](progress/2026-10-21-learning.md): versioned
   implementation, prospective admission, recovered consumed failure and publication.
-- Later checkpoints appear below. Recorded gaps remain explicit; archived entries
+- [8 December embodied checkpoints and retained failures](evidence/2026-12-08-embodied-intelligence.md): exactly three specialists, frozen public fixtures, executable CPU candidate and Linux/Windows evidence. Earlier checkpoints remain below; archived entries
   retain their original timestamps, claims and links.
 - [22 October reliability](progress/2026-10-22-learning-reliability.md) and [allocation planning](progress/2026-10-22-learning-allocation.md): offline repair and reviewed follow-up; [IK datasets](progress/2026-10-22-ik-datasets.md): one declared CPU corpus. [Jolt offline completion](progress/2026-10-22-learning-completion.md) records the historical refusal; [time-limit removal](progress/2026-10-22-learning-time-limits.md) records D-020; [manual CI](progress/2026-10-22-jolt-ci.md) records D-021. [CUDA qualification](progress/2026-10-22-ik-cuda-qualification.md) records Windows V100/CPU smoke, step-eight resume and independent complete readback for #51.
 
