@@ -1,0 +1,64 @@
+{
+  "baseline_ci": [
+    {
+      "conclusion": "success",
+      "id": 40218155341,
+      "name": "docs"
+    },
+    {
+      "conclusion": "success",
+      "id": 40218155301,
+      "name": "CPU conformance"
+    },
+    {
+      "conclusion": "success",
+      "id": 40218155303,
+      "name": "Pinned host conformance"
+    },
+    {
+      "conclusion": "success",
+      "id": 40218155308,
+      "name": "Optional CPU learning conformance"
+    }
+  ],
+  "baseline_commit": "8767b1cdd4511ace5092dd2b016117eb52af0f7d",
+  "baseline_tree": "fe3bbb39f56c188c6a0913ee4961fd0b1b9dd5d8",
+  "branch": "renaissance/embodied-intelligence-001",
+  "disposition": "Experimental / Draft / HOLD",
+  "evidence_lanes": [
+    "generated_public_development_geometry",
+    "mathematical_fixture",
+    "software_conformance"
+  ],
+  "experiment": "EMBODIED-INTELLIGENCE-RENAISSANCE-001",
+  "issue": 89,
+  "known_overlap": [
+    {
+      "disposition": "Draft accuracy no-go; no corpora reused",
+      "head": "8e93c6fb7552a3894bfbe31cc115a8bea63f4e74",
+      "pr": 86
+    },
+    {
+      "disposition": "Open unmerged physical target adapter; not admitted",
+      "head": "0bc7cea322c703d8cbb07273c0b477b85527de20",
+      "pr": 87
+    },
+    {
+      "disposition": "Merged software preparation only",
+      "head": "ff70863d550974e553907a2933819dff13ae507b",
+      "merge": "8767b1cdd4511ace5092dd2b016117eb52af0f7d",
+      "pr": 88
+    }
+  ],
+  "learned_or_physical_qualification": false,
+  "protected_final_data_access": false,
+  "reserved_allocation_consumed": false,
+  "schema": "embodied-authority-freeze/v1",
+  "specialist_review_is_external_admission": false,
+  "specialists": [
+    "morphology",
+    "physical_control",
+    "qualification"
+  ],
+  "training_optimizer_calls": 0
+}

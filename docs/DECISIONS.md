@@ -8,7 +8,7 @@ verified: 2026-10-25
 # Decisions
 Newest first. IDs are never reused. A replaced decision keeps its entry and is tagged `[SUPERSEDED by D-###]`. Accepted designs are described in [ARCHITECTURE.md](ARCHITECTURE.md) as `[TARGET D-###]` until built.
 
-D-002 to D-008 record the original 13 October acceptance, qualified at that time by D-009. The current scope is D-010 and fidelity target D-011. Historical text below explains the earlier rationale; superseded clauses are not current gates. D-002/D-003/D-005 retain their meaning only for a cellular experiment, not for every actor controller.
+D-002 to D-008 record the original 13 October acceptance, qualified at that time by D-009. The current scope is D-010 and fidelity target D-011. Historical text below explains the earlier rationale; superseded clauses are not current gates. D-002/D-003/D-005 retain their meaning only for a cellular experiment, not for every actor controller. The separate [D-038 embodied-control development commission](decisions/2026-12-08-embodied-intelligence.md) authorizes CPU correction and public fixtures while preserving all learning and physical admission gates.
 
 ## Current entries
 ### D-032 — Finish the 4LY-004 experiment-admission package

@@ -12,6 +12,7 @@ Flight-learning #74: [Trainer preparation](FLIGHT_LEARNING.md), [prospective pre
 
 | Question | Owning page |
 |---|---|
+| What governs the opt-in embodied-control development mission? | [Authority and boundaries](decisions/2026-12-08-embodied-intelligence.md) |
 | What exists now? | [STATE.md](STATE.md) |
 | How do we preflight and dispatch the *actual* Jolt-003 training run? | [Manual admitted long-run workflow and single-use claim](LEARN_JOLT_003_RUNBOOK.md#github-actions-long-run-dispatch) |
 | What changed in the mission and old tasks? | [SCOPE_AND_MIGRATION.md](SCOPE_AND_MIGRATION.md) |
