@@ -1,0 +1,46 @@
+name: Embodied public CPU development
+
+on:
+  pull_request:
+    paths:
+      - 'src/nca/embodied/**'
+      - 'tests/test_embodied*.py'
+      - 'configs/embodied/**'
+      - 'tools/embodied_ci.py'
+      - '.github/workflows/embodied-development.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  public-development:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - name: Checkout exact proposed source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10"
+      - name: Execute software checks and frozen public mathematical campaigns
+        run: python tools/embodied_ci.py --output "${{ runner.temp }}/nca-embodied-${{ matrix.os }}"
+      - name: Publish complete raw traces, reservations and failed attempts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: embodied-development-${{ matrix.os }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/nca-embodied-${{ matrix.os }}
+          if-no-files-found: error
+          retention-days: 30

@@ -346,6 +346,9 @@ def score_output(case: GeometryCase, output: Mapping[str, Any], *, tolerance_cel
                  grid: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """Score exact returned q independently, ignoring a method's success flag."""
     failures = []
+    if not isinstance(output, Mapping):
+        failures.append("malformed_output_record")
+        output = {"status": "invalid_output", "actionable": False, "configuration": None}
     q = output.get("configuration")
     shape_ok = isinstance(q, (tuple, list)) and len(q) == len(case.inputs.chain.joints)
     finite = shape_ok and all(_finite_number(v) for v in q)
@@ -628,9 +631,9 @@ def run_campaign(manifest: Mapping[str, Any], output_dir: str | Path, *,
                            "elapsed_ns": elapsed_ns, "output": output, "score": score, "grid_witness": grid}
                     row["row_sha256"] = sha256_json(row)
                     write_line(raw_stream, row)
+                    rows.append(row)
                     if score["failures"]:
                         write_line(failure_stream, {"case": case.to_dict(), "row": row})
-                    rows.append(row)
                     budget.check()
         except (CampaignStopped, KeyboardInterrupt) as exc:
             failure = exc.code if isinstance(exc, CampaignStopped) else "keyboard_interrupt"
@@ -790,7 +793,10 @@ def score_control_trial(trial: Mapping[str, Any], manifest: Mapping[str, Any]) -
     scale = sum(declared_body["leg_lengths"])
     target = _fixture_target(declared_body, scenario, protocol)
     goal = trial.get("goal", {})
-    given_target = goal.get("target") if isinstance(goal, Mapping) else None
+    if not isinstance(goal, Mapping):
+        integrity.append("malformed_goal_record")
+        goal = {}
+    given_target = goal.get("target")
     if (not isinstance(given_target, (list, tuple)) or len(given_target) != 2 or
             not all(_finite_number(v) for v in given_target) or math.dist(given_target, target) > 1e-9):
         integrity.append("goal_target_mismatch")
@@ -834,7 +840,9 @@ def score_control_trial(trial: Mapping[str, Any], manifest: Mapping[str, Any]) -
         if not valid or not all(_finite_number(value) for value in numeric):
             integrity.append("malformed_or_nonfinite_trace_state")
             continue
-        if abs(row["applied_torque"]) > declared_body["max_torque"] + 1e-9:
+        if (abs(row["applied_torque"]) > declared_body["max_torque"] + 1e-9 or
+                abs(row["applied_force"][0]) > declared_body["max_force"] * (1 + 1e-12) + 1e-9 or
+                abs(row["applied_force"][1]) > 1e-12):
             admitted_violations += 1
         for key in ("requested_action", "admitted_action"):
             action = row.get(key)
@@ -940,3 +948,112 @@ def score_control_trial(trial: Mapping[str, Any], manifest: Mapping[str, Any]) -
             "success": complete and not integrity and final_quiet_pass,
             "failure_classes": sorted(set(integrity + failures)), "metrics": metrics,
             "evidence_limit": "Reduced-order mathematical fixture only. No physical-host, learned, withheld or official-final qualification."}
+
+
+def summarize_control_scores(rows: Iterable[Mapping[str, Any]], manifest: Mapping[str, Any]) -> dict[str, Any]:
+    """Complete-denominator aggregation; missing trials remain unmeasured.
+
+    Accept either witness dictionaries or wrapper rows with a 'score' member.
+    Duplicate identities cannot replace a failed seed with a successful repeat.
+    """
+    audit = validate_control_manifest(manifest)
+    modes = manifest["comparison"]["controllers"]
+    expected = {(body, scenario, seed, mode) for body in audit["body_ids"]
+                for scenario in audit["scenario_ids"] for seed in audit["seeds"] for mode in modes}
+    all_scores, counts, keyed, unknown = [], Counter(), {}, []
+    for row in rows:
+        score = row.get("score", row) if isinstance(row, Mapping) else None
+        if not isinstance(score, Mapping):
+            unknown.append({"reason": "malformed_score"})
+            continue
+        identity = tuple(score.get(field) for field in ("body_id", "scenario_id", "seed", "mode"))
+        if (not all(type(value) is str for value in (identity[0], identity[1], identity[3])) or
+                type(identity[2]) is not int or identity not in expected):
+            unknown.append({"reason": "unexpected_trial_identity",
+                            "identity": [v if type(v) in (str, int, bool, type(None)) else type(v).__name__ for v in identity]})
+            continue
+        all_scores.append(score)
+        counts[identity] += 1
+        keyed[identity] = score
+    duplicates = [key for key, count in counts.items() if count > 1]
+    # Remove every duplicate, including apparently successful ones. Its outcomes
+    # stay in the raw caller records; aggregation cannot silently select a repeat.
+    valid = {key: value for key, value in keyed.items() if counts[key] == 1}
+    missing = expected - set(valid)
+
+    def accepted(score):
+        return (score.get("success") is True and score.get("integrity_valid") is True
+                and score.get("execution_complete") is True)
+
+    def group(predicate):
+        subset = {key for key in expected if predicate(key)}
+        result = {}
+        for mode in modes:
+            mode_expected = {key for key in subset if key[3] == mode}
+            observed = [valid[key] for key in mode_expected if key in valid]
+            successes = sum(accepted(score) for score in observed)
+            metric_rows = [score["metrics"] for score in observed if isinstance(score.get("metrics"), Mapping)]
+            def metric(name):
+                return _percentiles(value[name] for value in metric_rows if _finite_number(value.get(name)))
+            result[mode] = {
+                "declared_denominator": len(mode_expected), "observed_unique_trials": len(observed),
+                "unmeasured_trials": len(mode_expected) - len(observed), "successes": successes,
+                "observed_failures": len(observed) - successes,
+                "success_fraction": successes / len(mode_expected) if len(observed) == len(mode_expected) and mode_expected else None,
+                "observed_success_fraction": successes / len(observed) if observed else None,
+                "integrity_failures": sum(score.get("integrity_valid") is not True for score in observed),
+                "incomplete_trials": sum(score.get("execution_complete") is not True for score in observed),
+                "failure_classes": dict(Counter(code for score in observed for code in score.get("failure_classes", []))),
+                "final_distance_cells": metric("final_distance_cells"),
+                "final_distance_over_leg_length": metric("final_distance_over_leg_length"),
+                "purposeful_displacement_cells": metric("purposeful_displacement_cells"),
+                "purposeful_displacement_over_leg_length": metric("purposeful_displacement_over_leg_length"),
+                "measured_contact_fraction": metric("measured_contact_fraction"),
+                "horizontal_velocity_reversals": metric("horizontal_velocity_reversals"),
+                "angular_velocity_reversals": metric("angular_velocity_reversals"),
+                "first_sustained_arrival_tick": metric("first_sustained_arrival_tick"),
+                "admitted_action_envelope_violations": sum(value.get("admitted_action_envelope_violations", 0) for value in metric_rows),
+                "retained_tick_receipts": sum(value.get("confirmed_base_ticks", 0) for value in metric_rows),
+            }
+        return result
+
+    gains, regressions, equal_pass, equal_fail = [], [], 0, 0
+    pairs = 0
+    for body in audit["body_ids"]:
+        for scenario in audit["scenario_ids"]:
+            for seed in audit["seeds"]:
+                left, right = valid.get((body, scenario, seed, modes[0])), valid.get((body, scenario, seed, modes[1]))
+                if left is None or right is None:
+                    continue
+                pairs += 1
+                baseline, candidate = accepted(left), accepted(right)
+                identity = {"body_id": body, "scenario_id": scenario, "seed": seed}
+                if candidate and not baseline:
+                    gains.append(identity)
+                elif baseline and not candidate:
+                    regressions.append(identity)
+                elif candidate:
+                    equal_pass += 1
+                else:
+                    equal_fail += 1
+    return {"schema": "embodied-control-summary/v1", "evidence_kind": "mathematical_fixture",
+            "official_final": False, "disposition": "Experimental / Draft / HOLD",
+            "manifest_sha256": sha256_json(manifest), "expected_trials": len(expected),
+            "observed_known_score_rows": len(all_scores), "unique_admissible_score_rows": len(valid),
+            "complete_denominator": not missing and not duplicates and not unknown,
+            "duplicate_trial_keys": [list(key) for key in sorted(duplicates)],
+            "missing_or_duplicate_trial_keys": [list(key) for key in sorted(missing)],
+            "unexpected_score_rows": unknown,
+            "failed_trial_keys": [list(key) for key, score in sorted(valid.items()) if not accepted(score)],
+            "methods": group(lambda key: True),
+            "by_seed": {str(seed): group(lambda key, seed=seed: key[2] == seed) for seed in audit["seeds"]},
+            "by_body": {body: group(lambda key, body=body: key[0] == body) for body in audit["body_ids"]},
+            "by_scenario": {scenario: group(lambda key, scenario=scenario: key[1] == scenario) for scenario in audit["scenario_ids"]},
+            "matched_pairs": {"declared_pairs": audit["paired_cases"], "observed_pairs": pairs,
+                              "missing_pairs": audit["paired_cases"] - pairs,
+                              "candidate_gains": gains, "candidate_regressions": regressions,
+                              "both_succeed": equal_pass, "both_fail": equal_fail},
+            "limits": ["All families and all seeds are public development; no withheld generalization claim.",
+                       "Impossible-wall and all early failures remain in the declared denominator.",
+                       "Missing or duplicate trials are unmeasured, never zero cost or selected successes.",
+                       "This aggregates independent fixture witnesses and does not confer physical-host or learning admission."]}

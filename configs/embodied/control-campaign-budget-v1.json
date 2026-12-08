@@ -1,0 +1,18 @@
+{
+  "schema": "embodied-control-budget/v1",
+  "max_trials": 252,
+  "reserved_ticks_per_trial": 900,
+  "max_reserved_ticks": 226800,
+  "max_policy_decisions": 37800,
+  "max_elapsed_seconds": 900,
+  "max_rss_bytes": 1073741824,
+  "max_output_bytes": 134217728,
+  "terminal_reserve_bytes": 1048576,
+  "workers": 1,
+  "evidence_kind": "mathematical_fixture",
+  "physical_host_calls": 0,
+  "optimizer_updates": 0,
+  "publication": "one deterministic-mtime gzip full trace per trial; all outcomes retained",
+  "reservation": "fsynced full trial horizon before invocation, no refunds or automatic retries",
+  "guard": "before and after each bounded 900-tick trial and publication; no continuous watchdog claim"
+}

@@ -309,7 +309,7 @@ class ReducedOrderFixture:
             raise ContractError("embodied_fixture_source", "source is not this owner's original issued view")
         proposal.validate_source(observation, current_tick=self.tick)
         action = proposal.action
-        if (action.move[1] != 0.0 or action.reel != 0.0 or action.secondary or action.auxiliary or
+        if (action.move[1] != 0.0 or action.aim != (0.0, 0.0) or action.reel != 0.0 or action.secondary or action.auxiliary or
                 action.tool or action.release_usable or action.attach_usable):
             raise ContractError("embodied_fixture_capability", "v1 maps drive_x, trim and primary only")
         flags, events = [], []
@@ -430,6 +430,7 @@ def run_control_trial(manifest: Mapping[str, Any], body_id: str, scenario_id: st
     The timing boundary includes policy construction of its validated proposal;
     owner admission and each plant tick are separately timed and recorded.
     """
+    start_ns = time.perf_counter_ns()
     body, scenario, protocol, nominal = _manifest_selection(manifest, body_id, scenario_id, seed, mode)
     if cancel_after_tick is not None and (type(cancel_after_tick) is not int or not 0 <= cancel_after_tick <= protocol.duration_ticks):
         raise ContractError("embodied_fixture_cancel", "cancellation tick outside the declared horizon")
@@ -450,7 +451,6 @@ def run_control_trial(manifest: Mapping[str, Any], body_id: str, scenario_id: st
                        deadline_tick=protocol.duration_ticks)
     trace, decisions, owner_step_ns = [fixture.snapshot()], [], []
     status, reason = "completed", None
-    start_ns = time.perf_counter_ns()
     while fixture.tick < protocol.duration_ticks:
         if cancel_after_tick is not None and fixture.tick >= cancel_after_tick:
             controller.cancel("development_cancellation")
@@ -460,6 +460,8 @@ def run_control_trial(manifest: Mapping[str, Any], body_id: str, scenario_id: st
         observation = fixture.observe()
         decision_start = time.perf_counter_ns()
         proposal = controller.step(observation, goal)
+        if not proposal.cancel_owner:
+            proposal.validate_source(observation, current_tick=fixture.tick)
         decision_ns = time.perf_counter_ns() - decision_start
         decisions.append({"observation": observation.to_dict(), "proposal": proposal.to_dict(),
                           "latency_ns": decision_ns, "diagnostic": controller.diagnostic_state()})
@@ -488,8 +490,16 @@ def run_control_trial(manifest: Mapping[str, Any], body_id: str, scenario_id: st
                 break
         if status != "completed":
             break
-    elapsed_ns = time.perf_counter_ns() - start_ns
+    before_cancel = (fixture.x, fixture.y, fixture.vx, fixture.vy, fixture.angle, fixture.omega)
+    controller.cancel("fixture_terminal_cleanup")
+    fixture.cancel()
+    terminal_owner_receipt = {
+        "operation": "cancel", "confirmed": fixture.cancelled, "tick": fixture.tick,
+        "control_generation": fixture.control_generation, "physical_ticks_added": 0,
+        "motion_preserved": before_cancel == (fixture.x, fixture.y, fixture.vx, fixture.vy, fixture.angle, fixture.omega),
+    }
     physical_trace_sha256 = sha256_json(trace)
+    elapsed_ns = time.perf_counter_ns() - start_ns
     return {
         "schema": "embodied-control-trial/v1", "evidence_kind": "mathematical_fixture",
         "manifest_sha256": sha256_json(manifest), "body": body.to_dict(),
@@ -502,5 +512,7 @@ def run_control_trial(manifest: Mapping[str, Any], body_id: str, scenario_id: st
         "completed_ticks": fixture.tick, "trace": trace, "decisions": decisions,
         "owner_step_latency_ns": owner_step_ns, "whole_trial_ns": elapsed_ns,
         "physical_trace_sha256": physical_trace_sha256,
+        "terminal_owner_receipt": terminal_owner_receipt,
+        "whole_trial_timing_boundary": "selection_construction_rollout_cleanup_and_trace_hash",
         "physical_host_calls": 0, "optimizer_updates": 0, "learned_parameters": 0,
     }

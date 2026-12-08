@@ -362,8 +362,7 @@ class MorphologyController:
         # policy registries are unchanged; production callers cannot select it
         # through an old ACT004 policy identifier.
         action = WireAction(move=(semantic.drive_x, 0.0), trim=semantic.trim,
-                            effort=semantic.effort, primary=semantic.impulse,
-                            aim=(heading / math.sqrt(2.0), -1.0 / math.sqrt(2.0)))
+                            effort=semantic.effort, primary=semantic.impulse)
         self._last_support = support
         self._diagnostic = {
             "phase": phase, "reason": reason, "mode": self.mode,
