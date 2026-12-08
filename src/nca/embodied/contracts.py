@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
-from nca.contracts import ContractError, Record, WireAction, identifier
+from nca.contracts import ContractError, Record, WireAction, digest, identifier
 
 
 @dataclass(frozen=True)
@@ -56,11 +56,14 @@ class ControlObservation(Record):
     terrain_ahead: tuple[tuple[float, float], ...] = ()
     valid: bool = True
     controllable: bool = True
+    morphology_sha256: str | None = None
     evidence_kind: Literal["mathematical_fixture", "copied_host_observation"] = "mathematical_fixture"
     schema: Literal["embodied-observation/v1"] = "embodied-observation/v1"
 
     def validate(self) -> None:
         identifier(self.lifetime, "observation.lifetime")
+        if self.morphology_sha256 is not None:
+            digest(self.morphology_sha256, "observation.morphology_sha256")
         if self.tick < 0 or self.control_generation < 0:
             raise ContractError("embodied_identity", "negative source tick or generation")
         if len(self.terrain_ahead) > 32:
@@ -100,11 +103,14 @@ class ControlProposal(Record):
     reason: str = ""
     arrival_advisory: bool = False
     cancel_owner: bool = False
+    morphology_sha256: str | None = None
     schema: Literal["embodied-proposal/v1"] = "embodied-proposal/v1"
 
     def validate(self) -> None:
         identifier(self.phase, "proposal.phase")
         identifier(self.source_lifetime, "proposal.source_lifetime")
+        if self.morphology_sha256 is not None:
+            digest(self.morphology_sha256, "proposal.morphology_sha256")
         if self.source_tick < 0 or self.control_generation < 0:
             raise ContractError("embodied_identity", "negative source identity")
         if not self.source_tick <= self.expires_tick <= self.source_tick + 12:
@@ -119,7 +125,8 @@ class ControlProposal(Record):
             raise ContractError("embodied_source", "typed observation and integer owner tick required")
         if (self.source_lifetime != observation.lifetime
                 or self.control_generation != observation.control_generation
-                or self.source_tick != observation.tick):
+                or self.source_tick != observation.tick
+                or self.morphology_sha256 != observation.morphology_sha256):
             raise ContractError("embodied_source", "proposal cannot be rebound to a different observation")
         if not self.source_tick <= current_tick < self.expires_tick:
             raise ContractError("embodied_expired", "source-anchored lease expired or tick reversed")

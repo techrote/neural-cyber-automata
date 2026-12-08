@@ -1,0 +1,138 @@
+{
+  "schema": "embodied-control-development/v1",
+  "suite_id": "embodied-control-public-001",
+  "evidence_kind": "mathematical_fixture",
+  "baseline_source": "8767b1cdd4511ace5092dd2b016117eb52af0f7d",
+  "freeze_stage": "before_controller_implementation_or_alternative_evaluation",
+  "purpose": "Public development comparison of nominal and morphology-conditioned authored feedback on one explicitly reduced-order plant; not Rapier, learned, withheld, physical-host or official-final evidence.",
+  "units": {
+    "position": "game_cells",
+    "time": "seconds",
+    "mass": "game_mass",
+    "inertia": "game_mass_times_cells_squared",
+    "angle": "clockwise_radians",
+    "world_y": "positive_down"
+  },
+  "seed_protocol": {
+    "seeds": [3907, 3911, 3917],
+    "generator": "python_random_Random",
+    "initial_angle_jitter_radians": 0.04,
+    "initial_velocity_jitter_cells_per_second": 0.25,
+    "impulse_multiplier_range": [0.9, 1.1],
+    "family_rule": "Each body-family/scenario/seed is paired across every controller; no families or seeds are withheld or silently excluded."
+  },
+  "protocol": {
+    "base_hz": 60,
+    "decision_ticks": 6,
+    "action_lease_ticks": 12,
+    "duration_ticks": 900,
+    "stance_clearance_fraction": 0.75,
+    "maximum_ground_step_fraction": 0.12,
+    "jump_apex_fraction": 0.55,
+    "jump_cooldown_ticks": 48,
+    "linear_drag_per_second": 0.45,
+    "angular_drag_per_second": 0.3,
+    "friction_coefficient": 0.9,
+    "failure_angle_radians": 1.5,
+    "terrain_sensor_span_leg_lengths": 1.5,
+    "terrain_sensor_samples": 13
+  },
+  "comparison": {
+    "controllers": ["fixed_nominal", "morphology_conditioned"],
+    "nominal_morphology_id": "nominal",
+    "same_observations": true,
+    "same_force_torque_contact_and_lease_limits": true,
+    "same_state_machine_and_feedback_frequencies": true,
+    "difference": "Fixed nominal uses the frozen nominal mass, inertia, COM height and length scale in its feedback calculation; morphology conditioned uses the declared current body. Neither trains weights."
+  },
+  "outcome": {
+    "position_tolerance_leg_fraction": 0.10,
+    "speed_tolerance_leg_fraction_per_second": 0.12,
+    "angle_tolerance_radians": 0.20,
+    "angular_speed_tolerance_radians_per_second": 0.40,
+    "final_quiet_ticks": 60,
+    "contacts_required": "at_least_one_measured_contact",
+    "authority": "Independent scorer reads every retained base-tick fixture state; policy phase and arrival_advisory are not outcomes."
+  },
+  "bodies": [
+    {"id": "nominal", "mass": 4.0, "inertia": 1100.0, "leg_lengths": [10.0, 10.0], "half_width": 6.0, "max_force": 280.0, "max_torque": 10500.0, "air_control": 0.08, "com_height": 15.0, "gravity": 120.0},
+    {"id": "light_short", "mass": 1.2, "inertia": 150.0, "leg_lengths": [6.0, 8.0], "half_width": 4.0, "max_force": 140.0, "max_torque": 2700.0, "air_control": 0.08, "com_height": 10.5, "gravity": 120.0},
+    {"id": "heavy_tall", "mass": 12.0, "inertia": 6500.0, "leg_lengths": [15.0, 13.0], "half_width": 8.0, "max_force": 700.0, "max_torque": 44000.0, "air_control": 0.08, "com_height": 21.0, "gravity": 120.0},
+    {"id": "top_heavy", "mass": 4.0, "inertia": 2100.0, "leg_lengths": [10.0, 10.0], "half_width": 6.0, "max_force": 280.0, "max_torque": 15000.0, "air_control": 0.08, "com_height": 22.0, "gravity": 120.0},
+    {"id": "asymmetric_leg", "mass": 6.0, "inertia": 1700.0, "leg_lengths": [7.0, 15.0], "half_width": 5.0, "max_force": 360.0, "max_torque": 18000.0, "air_control": 0.08, "com_height": 16.5, "gravity": 120.0},
+    {"id": "narrow_support", "mass": 4.0, "inertia": 1100.0, "leg_lengths": [10.0, 10.0], "half_width": 2.5, "max_force": 280.0, "max_torque": 10500.0, "air_control": 0.08, "com_height": 15.0, "gravity": 120.0}
+  ],
+  "scenarios": [
+    {
+      "id": "flat_forward",
+      "terrain": {"slope": 0.0, "step_at_leg_fraction": null, "step_height_leg_fraction": 0.0, "ramp_width_leg_fraction": 0.08},
+      "target_x_leg_fraction": 2.5,
+      "initial_angle_radians": 0.18,
+      "initial_angular_velocity": 0.0,
+      "perturbations": [{"tick": 180, "delta_vx": 3.0, "delta_omega": 0.45}, {"tick": 420, "delta_vx": -2.0, "delta_omega": -0.35}],
+      "support_disabled_intervals": []
+    },
+    {
+      "id": "flat_mirror",
+      "terrain": {"slope": 0.0, "step_at_leg_fraction": null, "step_height_leg_fraction": 0.0, "ramp_width_leg_fraction": 0.08},
+      "target_x_leg_fraction": -2.5,
+      "initial_angle_radians": -0.18,
+      "initial_angular_velocity": 0.0,
+      "perturbations": [{"tick": 180, "delta_vx": -3.0, "delta_omega": -0.45}, {"tick": 420, "delta_vx": 2.0, "delta_omega": 0.35}],
+      "support_disabled_intervals": []
+    },
+    {
+      "id": "uphill",
+      "terrain": {"slope": -0.18, "step_at_leg_fraction": null, "step_height_leg_fraction": 0.0, "ramp_width_leg_fraction": 0.08},
+      "target_x_leg_fraction": 2.5,
+      "initial_angle_radians": -0.12,
+      "initial_angular_velocity": 0.0,
+      "perturbations": [{"tick": 240, "delta_vx": -2.5, "delta_omega": 0.5}],
+      "support_disabled_intervals": []
+    },
+    {
+      "id": "downhill",
+      "terrain": {"slope": 0.18, "step_at_leg_fraction": null, "step_height_leg_fraction": 0.0, "ramp_width_leg_fraction": 0.08},
+      "target_x_leg_fraction": 2.5,
+      "initial_angle_radians": 0.12,
+      "initial_angular_velocity": 0.0,
+      "perturbations": [{"tick": 240, "delta_vx": 2.5, "delta_omega": -0.5}],
+      "support_disabled_intervals": []
+    },
+    {
+      "id": "low_obstacle",
+      "terrain": {"slope": 0.0, "step_at_leg_fraction": 0.9, "step_height_leg_fraction": 0.22, "ramp_width_leg_fraction": 0.08},
+      "target_x_leg_fraction": 2.5,
+      "initial_angle_radians": 0.08,
+      "initial_angular_velocity": 0.0,
+      "perturbations": [{"tick": 420, "delta_vx": -2.0, "delta_omega": 0.35}],
+      "support_disabled_intervals": []
+    },
+    {
+      "id": "support_loss",
+      "terrain": {"slope": 0.0, "step_at_leg_fraction": null, "step_height_leg_fraction": 0.0, "ramp_width_leg_fraction": 0.08},
+      "target_x_leg_fraction": 1.5,
+      "initial_angle_radians": 0.20,
+      "initial_angular_velocity": 0.0,
+      "perturbations": [{"tick": 180, "delta_vx": -2.0, "delta_omega": 0.65}],
+      "support_disabled_intervals": [[180, 204]]
+    },
+    {
+      "id": "impossible_wall",
+      "terrain": {"slope": 0.0, "step_at_leg_fraction": 0.9, "step_height_leg_fraction": 1.15, "ramp_width_leg_fraction": 0.08},
+      "target_x_leg_fraction": 2.5,
+      "initial_angle_radians": 0.08,
+      "initial_angular_velocity": 0.0,
+      "perturbations": [],
+      "support_disabled_intervals": [],
+      "diagnostic_intent": "Retain a declared infeasible obstacle; bounded refusal or failure must remain in denominators and traces."
+    }
+  ],
+  "hypotheses": [
+    "The same nominal feedback gains become underdamped, slow or destabilizing under changed inertia, mass and COM height.",
+    "Morphology conditioning can improve this reduced-order feedback error without weights or extra actuator authority.",
+    "Force and torque saturation, unseen terrain, insufficient foot reach, airborne translational limits and deliberately infeasible walls remain failure modes.",
+    "Success here does not predict physical Rapier transfer; exact real-host mapping, authorization and independent admission remain required."
+  ],
+  "retention": "Keep every seed/body/scenario/controller row, every terminal failure and complete replayable base-tick traces; do not select the best seed or remove infeasible cases."
+}
