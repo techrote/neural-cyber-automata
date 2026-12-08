@@ -76,7 +76,7 @@ class IKControlResult(Record):
     source: Literal["none", "proposal", "analytic", "projection"] = "none"
     proposal_status: Literal[
         "not_supplied", "accepted", "nonfinite", "invalid_shape",
-        "joint_limit", "residual", "branch_discontinuity",
+        "joint_limit", "residual", "branch_discontinuity", "posture_preference",
     ] = "not_supplied"
     proposal_used: bool = False
     fallback_used: bool = False
@@ -258,15 +258,21 @@ class GuardedTwoLink:
         )
         return GeometryEncoding(values, self.reach, self.chain.sha256)
 
-    def solve(self, target_root, current, proposal=None, lower=None, upper=None) -> IKControlResult:
+    def solve(self, target_root, current, proposal=None, lower=None, upper=None, *,
+              posture=None) -> IKControlResult:
         """Solve or project the original target; malformed proposals fall back.
 
         ``current`` is a real measured coordinate within its hard limits. It is
         never wrapped or clamped into a fabricated observation. Closed override
         bounds may exclude that current pose and may fix either joint exactly.
+        An optional legal ``posture`` ranks equally accurate candidates only;
+        it never replaces measured current in proposal motion/branch guards.
         """
         try:
             target, current, lo, hi, relative, radius = self._inputs(target_root, current, lower, upper)
+            ranking_pose = current if posture is None else _pair(posture, "posture")
+            if any(not l <= q <= h for q, l, h in zip(ranking_pose, self.hard_lower, self.hard_upper)):
+                raise ContractError("posture_joint_limit", "posture preference exceeds a hard stop")
         except ContractError as exc:
             return IKControlResult("invalid_input", str(exc))
 
@@ -284,9 +290,13 @@ class GuardedTwoLink:
                     proposal_status = "branch_discontinuity"
                 elif math.dist(self._point(proposed), target) > self.tolerance:
                     proposal_status = "residual"
-                else:
+                elif posture is None:
                     return self._result(proposed, target, lo, hi, "solved", "proposal", "accepted", 1,
                                         "reachable", "external proposal passed complete nominal guards")
+                else:
+                    # A fast proposal cannot bypass an explicit branch preference.
+                    # Preserve its valid guard outcome as a separate fallback cause.
+                    proposal_status = "posture_preference"
             except ContractError as exc:
                 proposal_status = "invalid_shape" if exc.code == "invalid_shape" else "nonfinite"
 
@@ -311,7 +321,7 @@ class GuardedTwoLink:
             for elbow in (bend, -bend):
                 q2 = elbow + self.phi_a - self.phi_b
                 if radius == 0. and self.length_a == self.length_b:
-                    shoulder = min(hi[0], max(lo[0], current[0]))
+                    shoulder = min(hi[0], max(lo[0], ranking_pose[0]))
                 else:
                     shoulder = math.atan2(relative[1], relative[0]) - math.atan2(
                         b * math.sin(elbow), a + b * math.cos(elbow)) - self.phi_a
@@ -323,9 +333,10 @@ class GuardedTwoLink:
         exact = [(q, math.dist(self._point(q), target)) for q in candidates]
         accepted = [(q, error) for q, error in exact if error <= self.tolerance]
         if accepted:
-            q, _ = min(accepted, key=lambda row: (math.dist(row[0], current), row[0]))
+            q, _ = min(accepted, key=lambda row: (math.dist(row[0], ranking_pose), row[0]))
             return self._result(q, target, lo, hi, "solved", "analytic", proposal_status,
-                                exact_count, "reachable", "legal analytic branch nearest measured configuration")
+                                exact_count, "reachable", "legal analytic branch nearest " +
+                                ("measured configuration" if posture is None else "explicit posture preference"))
 
         # Each q1 edge is the circle centered at h + R(q1) a.
         for q1 in (lo[0], hi[0]):
@@ -333,7 +344,7 @@ class GuardedTwoLink:
             dx, dy = relative[0] - a[0], relative[1] - a[1]
             if dx == 0. and dy == 0.:
                 # Target at the edge-circle center: every elbow ties exactly.
-                add(q1, min(hi[1], max(lo[1], current[1])))
+                add(q1, min(hi[1], max(lo[1], ranking_pose[1])))
             aligned = math.atan2(dy, dx) - q1 - self.phi_b
             for q2 in _arc_angles(aligned, lo[1], hi[1]):
                 add(q1, q2)
@@ -348,7 +359,7 @@ class GuardedTwoLink:
             if radius == 0. or math.hypot(*vector) <= self.roundoff:
                 # Centered target or folded continuum: retain the legal current
                 # shoulder when every angle has the same endpoint distance.
-                add(min(hi[0], max(lo[0], current[0])), q2)
+                add(min(hi[0], max(lo[0], ranking_pose[0])), q2)
             aligned = math.atan2(relative[1], relative[0]) - math.atan2(vector[1], vector[0])
             for q1 in _arc_angles(aligned, lo[0], hi[0]):
                 add(q1, q2)
@@ -358,7 +369,7 @@ class GuardedTwoLink:
         # A floating-point tie keeps the nearest legal measured branch. This
         # tolerance is arithmetic roundoff, independent of acceptance tolerance.
         tied = [(q, error) for q, error in scored if error <= smallest + self.roundoff]
-        q, error = min(tied, key=lambda row: (math.dist(row[0], current), row[0]))
+        q, error = min(tied, key=lambda row: (math.dist(row[0], ranking_pose), row[0]))
         solved = error <= self.tolerance
         reachability = ("reachable" if solved else "outside_annulus" if not in_annulus else "joint_limited")
         return self._result(q, target, lo, hi, "solved" if solved else "projected",

@@ -64,7 +64,8 @@ class GuardedIKAdapter:
                     return refuse("invalid_input", "no feasible position in exact bounded-delta envelope")
             solver = GuardedTwoLink(chain, tolerance_cells=target.tolerance_cells,
                                     tolerance_relative=target.tolerance_cells / max(1., chain.geometry_scale_cells))
-            diagnostic = solver.solve(target.point_root, current, proposal=proposal, lower=lower, upper=upper)
+            diagnostic = solver.solve(target.point_root, current, proposal=proposal, lower=lower, upper=upper,
+                                      posture=target.posture_preference)
         except ContractError as exc:
             status = ("missing_required_measurement" if exc.code == "missing_required_measurement"
                       else "unsupported_profile" if exc.code == "unsupported_profile" else "invalid_input")
